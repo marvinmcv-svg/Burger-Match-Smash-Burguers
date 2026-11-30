@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#e3261c" />
+<title>Seguí tu burger · Burger Match</title>
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:opsz,wght@9..40,400;9..40,700&display=swap" rel="stylesheet" />
+<style>
+  :root { --red:#e3261c; --red-deep:#9e130c; --wine:#1c0b08; --cream:#fff4df; --cream-2:#f3e2bf; --mustard:#ffc21a; --ink:#221008; --wa:#25d366; --paper:#fffaf0; --d:"Bowlby One","Arial Black",sans-serif; }
+  * { box-sizing: border-box; } body { margin:0; font:17px/1.6 "DM Sans",system-ui,sans-serif; color:var(--ink); background:var(--cream); -webkit-font-smoothing:antialiased; }
+  .top { background:var(--red); color:var(--cream); text-align:center; padding:28px 20px 90px; }
+  .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:inherit; font-family:var(--d); font-size:1.3rem; text-transform:uppercase; }
+  .logo { width:40px; height:40px; border-radius:11px; background:var(--red-deep); box-shadow:0 0 0 2px var(--cream); display:grid; place-items:center; color:var(--mustard); font-size:.95rem; }
+  h1 { font-family:var(--d); font-weight:400; text-transform:uppercase; font-size:clamp(2.4rem,8vw,4.2rem); line-height:.95; margin:38px 0 10px; text-shadow:0 .06em 0 var(--red-deep); }
+  .sub { opacity:.9; margin:0; }
+  .checker { height:28px; background:conic-gradient(var(--cream) 25%,transparent 0 50%,var(--cream) 0 75%,transparent 0) 0 0/28px 28px,var(--red); }
+  .card { width:min(560px, calc(100% - 32px)); margin:-80px auto 40px; background:var(--paper); border-radius:24px; box-shadow:0 30px 60px -20px rgba(28,11,8,.45); padding:26px; position:relative; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .code { font-family:var(--d); font-size:1.6rem; color:var(--red); }
+  .pill { border-radius:999px; padding:6px 12px; font-weight:700; font-size:.8rem; background:var(--cream-2); }
+  ol { list-style:none; margin:24px 0; padding:0; }
+  li { display:grid; grid-template-columns:34px 1fr auto; gap:12px; align-items:center; padding:9px 0; position:relative; opacity:.45; }
+  li::before { content:""; width:20px; height:20px; border-radius:50%; border:3px solid var(--cream-2); background:#fff; margin-left:7px; }
+  li.done { opacity:1; } li.done::before { background:var(--red); border-color:var(--red); }
+  li.now { opacity:1; font-weight:700; } li.now::before { background:var(--mustard); border-color:var(--mustard); animation:p 1.6s infinite; }
+  @keyframes p { 50% { box-shadow:0 0 0 8px rgba(255,194,26,.25); } }
+  li time { font-size:.85rem; opacity:.7; }
+  .items { border-top:2px dashed var(--cream-2); padding-top:14px; }
+  .items div { display:flex; justify-content:space-between; padding:3px 0; }
+  .total { font-weight:700; border-top:1px solid var(--cream-2); margin-top:8px; padding-top:8px; }
+  .eta { background:var(--mustard); color:var(--wine); border-radius:16px; padding:12px 16px; font-weight:700; margin:16px 0; text-align:center; }
+  .btn { display:flex; justify-content:center; align-items:center; gap:8px; border-radius:999px; padding:15px; font-weight:700; text-decoration:none; background:var(--wa); color:#062b14; margin-top:14px; }
+  .btn--dark { background:var(--wine); color:var(--cream); }
+  .cancel { background:#ffe1de; color:#8f1a12; border-radius:16px; padding:14px; font-weight:700; margin:18px 0; }
+  .muted { text-align:center; font-size:.82rem; opacity:.6; }
+  @media (prefers-reduced-motion: reduce) { li.now::before { animation:none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="logo">BM</span>Burger Match</a>
+  <h1 id="h">Seguí tu burger</h1>
+  <p class="sub" id="sub">Buscando tu pedido…</p>
+</header>
+<div class="checker"></div>
+<main class="card" id="card" aria-live="polite"><p>Cargando…</p></main>
+<p class="muted">Se actualiza solo cada 15 segundos.</p>
+<script src="/js/config.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CFG = window.BM_CONFIG || {};
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var CALL = "59177616377";
+  var token = new URLSearchParams(location.search).get("t") || "";
+  var HEAD = { new: ["¡Recibimos tu pedido!", "La sucursal lo va a confirmar en un ratito."], confirmed: ["¡Pedido confirmado!", "Ya está en la fila de la plancha."], preparing: ["Preparando todo", "Pan, cheddar y salsas en posición."], cooking: ["En la plancha 🔥", "Smash, smash: tus medallones se están dorando."], ready: ["¡Listo!", "Tu pedido está listo."], out_for_delivery: ["En camino 🛵", "Tu burger ya salió."], delivered: ["¡A disfrutar!", "Gracias por pedir en Burger Match."], cancelled: ["Pedido cancelado", "Si tenés dudas, escribinos."] };
+  var LABEL = { new: "Recibido", confirmed: "Confirmado", preparing: "Preparando", cooking: "En la plancha", ready: "Listo", out_for_delivery: "En camino", delivered: "Entregado" };
+  var timer;
+  function fmt(t) { try { return new Date(t).toLocaleTimeString("es-BO", { hour: "2-digit", minute: "2-digit", timeZone: "America/La_Paz" }); } catch (e) { return ""; } }
+  function notFound(msg) {
+    document.getElementById("h").textContent = "No encontramos ese pedido";
+    document.getElementById("sub").textContent = msg || "Revisá el link que te llegó por WhatsApp.";
+    document.getElementById("card").innerHTML = '<p>Puede que el link esté incompleto. Si hiciste un pedido, escribinos y te contamos cómo va.</p><a class="btn" href="https://wa.me/' + CALL + '?text=' + encodeURIComponent("¡Hola! Quiero saber cómo va mi pedido 🍔") + '" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn btn--dark" href="/">Volver al inicio</a>';
+  }
+  function render(o) {
+    var head = HEAD[o.status] || HEAD.new;
+    document.getElementById("h").textContent = head[0];
+    document.getElementById("sub").textContent = (o.first_name ? o.first_name + ", " : "") + head[1].charAt(0).toLowerCase() + head[1].slice(1);
+    var steps = ["new", "confirmed", "preparing", "cooking", "ready"].concat(o.service === "delivery" ? ["out_for_delivery", "delivered"] : ["delivered"]);
+    var at = {}; (o.events || []).forEach(function (e) { at[e.status] = at[e.status] || e.at; });
+    var idx = steps.indexOf(o.status);
+    var store = o.store || {};
+    var html = '<div class="row"><span class="code">' + esc(o.code) + (o.order_no ? ' · #' + esc(o.order_no) : "") + '</span><span class="pill">' + (o.service === "delivery" ? "🛵 Delivery" : "🛍️ Pick up") + '</span></div>';
+    if (o.status === "cancelled") html += '<div class="cancel">Pedido cancelado' + (o.cancel_reason ? ": " + esc(o.cancel_reason) : "") + '</div>';
+    else {
+      html += '<ol>' + steps.map(function (s, i) { var cls = i < idx || o.status === "delivered" ? "done" : i === idx ? "now" : ""; if (s === "delivered" && o.status === "delivered") cls = "done"; return '<li class="' + cls + '"><span></span><span>' + (s === "ready" && o.service === "pickup" ? "Listo para recoger" : LABEL[s]) + '</span><time>' + (at[s] ? fmt(at[s]) : "") + '</time></li>'; }).join("") + '</ol>';
+      if (["new", "confirmed", "preparing", "cooking"].indexOf(o.status) >= 0 && store.prep_minutes) {
+        var base = new Date(o.scheduled_for || at.confirmed || o.created_at).getTime() + store.prep_minutes * 60000;
+        html += '<div class="eta">Listo aproximadamente a las ' + fmt(base) + '</div>';
+      }
+    }
+    html += '<div class="items">' + (o.items || []).map(function (i) { return '<div><span>' + esc(i.qty) + ' × ' + esc(i.name) + '</span></div>'; }).join("") + '<div class="total"><span>Total</span><span>Bs ' + esc(o.total) + '</span></div></div>';
+    var wa = store.whatsapp || CALL;
+    html += '<a class="btn" href="https://wa.me/' + esc(wa) + '?text=' + encodeURIComponent("¡Hola " + (store.name || "Burger Match") + "! Consulto por mi pedido " + o.code) + '" target="_blank" rel="noopener">Preguntar por el pedido ' + esc(o.code) + '</a>';
+    document.getElementById("card").innerHTML = html;
+    if (o.status === "delivered" || o.status === "cancelled") clearInterval(timer);
+  }
+  function load() {
+    if (!/^[0-9a-f-]{36}$/i.test(token)) return notFound();
+    if (!CFG.supabaseUrl || !CFG.supabaseKey) return notFound("El seguimiento en vivo todavía no está activado.");
+    fetch(CFG.supabaseUrl + "/rest/v1/rpc/track_order", { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey }, body: JSON.stringify({ token: token }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (o) { if (o && o.code) render(o); else { clearInterval(timer); notFound(); } })
+      .catch(function () { document.getElementById("sub").textContent = "Sin conexión, reintentando…"; });
+  }
+  load(); timer = setInterval(load, 15000);
+})();
+</script>
+</body>
+</html>

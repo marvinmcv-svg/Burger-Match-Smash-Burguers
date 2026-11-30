@@ -1,0 +1,5 @@
+tests/
+supabase/
+scripts/
+*.md
+!README.md

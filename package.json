@@ -1,11 +1,15 @@
 {
   "name": "burger-match",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Burger Match smash burger site with Mati, the AI receptionist",
-  "type": "module",
+  "description": "Burger Match: smash burger site, Mati the AI ordering assistant, Supabase orders, tracking and backoffice",
   "engines": { "node": "22.x" },
+  "scripts": {
+    "test": "node --test tests/tools.test.js",
+    "seed": "node scripts/seed-sql.js > supabase/seed.sql"
+  },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.14.0"
+    "@anthropic-ai/sdk": "^1.14.0",
+    "openai": "^5.0.0"
   }
 }

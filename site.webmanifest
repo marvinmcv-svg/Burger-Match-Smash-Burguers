@@ -1,0 +1,15 @@
+{
+  "name": "Burger Match · Smash burgers",
+  "short_name": "Burger Match",
+  "description": "Smash burgers en Santa Cruz de la Sierra. Pedí por WhatsApp o con Mati.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff4df",
+  "theme_color": "#e3261c",
+  "lang": "es-BO",
+  "icons": [
+    { "src": "/assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/brand/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

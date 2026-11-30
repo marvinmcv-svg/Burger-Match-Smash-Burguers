@@ -1,0 +1,41 @@
+\set ON_ERROR_STOP 0
+-- owner / manager(beni) / kitchen(beni) / cashier(beni) users
+insert into auth.users(id,email) values ('00000000-0000-0000-0000-000000000001','owner@x'),('00000000-0000-0000-0000-000000000002','mgr@x'),('00000000-0000-0000-0000-000000000003','kit@x'),('00000000-0000-0000-0000-000000000004','cash@x');
+insert into public.staff(user_id,full_name,role,store_id) values ('00000000-0000-0000-0000-000000000001','Owner','owner',null),('00000000-0000-0000-0000-000000000002','Mgr','manager','beni'),('00000000-0000-0000-0000-000000000003','Kit','kitchen','beni'),('00000000-0000-0000-0000-000000000004','Cash','cashier','beni');
+set role anon;
+select 'A place', place_order('{"client_ref":"r1","channel":"web","store":"beni","service":"delivery","customer_name":"Caro Pérez","customer_phone":"71234567","address":"Calle 1","items":[{"id":"bigmatch","qty":2,"price":1},{"id":"coca","qty":1}]}')->>'total';
+select 'B idempotent', place_order('{"client_ref":"r1","channel":"web","store":"beni","service":"delivery","customer_name":"Caro","customer_phone":"71234567","address":"Calle 1","items":[{"id":"bigmatch","qty":9}]}')->>'duplicate';
+select 'C read orders as anon'; select count(*) from orders;
+select 'D read customers as anon'; select count(*) from customers;
+select 'E bad phone'; select place_order('{"store":"beni","service":"pickup","customer_name":"x","customer_phone":"123","items":[{"id":"bigmatch"}]}');
+select 'F channel phone as anon'; select place_order('{"channel":"phone","store":"beni","service":"pickup","customer_name":"x","customer_phone":"71234567","items":[{"id":"bigmatch"}]}');
+select 'G midday at radial'; select place_order('{"store":"radial19","service":"pickup","customer_name":"x","customer_phone":"71234568","items":[{"id":"md-bacon-s"}]}');
+reset role;
+insert into store_item_availability(store_id,item_id,available) values ('beni','aros',false);
+update stores set is_paused=true where id='chonta';
+set role anon;
+select 'H sold out'; select place_order('{"store":"beni","service":"pickup","customer_name":"x","customer_phone":"71234569","items":[{"id":"aros"}]}');
+select 'I paused'; select place_order('{"store":"chonta","service":"pickup","customer_name":"x","customer_phone":"71234569","items":[{"id":"papas"}]}');
+select 'J track', (select track_order(tracking_token) from (select tracking_token from public.orders limit 1) z);
+reset role;
+select 'J2 track', track_order((select tracking_token from orders where client_ref='r1'));
+-- staff flows
+set role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000003',false);
+select 'K kitchen confirm', set_order_status((select id from orders where client_ref='r1'),'confirmed');
+select 'K2 kitchen dispatch'; select set_order_status((select id from orders where client_ref='r1'),'out_for_delivery');
+select 'K3 kitchen cooking', set_order_status((select id from orders where client_ref='r1'),'cooking');
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000004',false);
+select 'L cashier cancel after cooking'; select set_order_status((select id from orders where client_ref='r1'),'cancelled','', 'changed_mind');
+select 'L2 cashier update total'; update orders set total=1 where client_ref='r1';
+select 'L3 cashier sees beni orders', count(*) from orders;
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000002',false);
+select 'M manager price edit'; update menu_items set price=1 where id='bigmatch';
+select 'M2 manager discount', (update_ok) from (select 1 as update_ok) z; update orders set discount=10 where client_ref='r1';
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000001',false);
+select 'N owner price edit'; update menu_items set price=75 where id='bigmatch';
+select 'N2 audit rows', count(*) from audit_log;
+select 'N3 report', report_summary(current_date - 1, current_date + 1)->>'revenue';
+select 'O create staff', admin_create_staff('new@x','password123','Nuevo','rider','beni') is not null;
+reset role;
+select 'P stored total', total, subtotal, discount from orders where client_ref='r1';

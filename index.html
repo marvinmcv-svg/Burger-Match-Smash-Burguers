@@ -1,276 +1,539 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-BO">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Burger Match · Smash Burgers Santa Cruz</title>
-  <meta name="description" content="Burger Match: smash burgers en Santa Cruz de la Sierra. Big Match, Salty Pie, La Champi, Melosa y más. Equipetrol, Beni, Radial 19 y La Chonta." />
-  <meta name="theme-color" content="#E0221B" />
-  <meta property="og:title" content="Burger Match · Smash Burgers" />
-  <meta property="og:description" content="Smash burgers en Santa Cruz de la Sierra. 4 sucursales. Abiertos todos los días." />
-  <meta property="og:image" content="/media/bigbag.jpg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Burger Match · Smash burgers · Santa Cruz de la Sierra</title>
+  <meta name="description" content="Smash burgers en Santa Cruz de la Sierra. Big Match, Munchies, La Bomba, Big Bag y Menú MedioDía. 4 sucursales: Equipetrol, Beni, Radial 19 y La Chonta. Pedí por WhatsApp." />
+  <meta name="theme-color" content="#e3261c" />
+  <link rel="canonical" href="https://burger-match-cookies.vercel.app/" />
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:site_name" content="Burger Match" />
+  <meta property="og:locale" content="es_BO" />
+  <meta property="og:title" content="Burger Match · Smash burgers en Santa Cruz" />
+  <meta property="og:description" content="Big Match, Munchies, La Bomba y la Big Bag. Pedí por WhatsApp en 4 pasos." />
+  <meta property="og:url" content="https://burger-match-cookies.vercel.app/" />
+  <meta property="og:image" content="https://burger-match-cookies.vercel.app/assets/brand/burgermatch-share.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Permanent+Marker&display=swap" rel="stylesheet" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23E0221B'/><path d='M22 48c0-16 12-28 28-28s28 12 28 28z' fill='%23F4A93B'/><rect x='20' y='50' width='60' height='8' rx='4' fill='%23FFD23F'/><rect x='20' y='58' width='60' height='10' rx='5' fill='%233A1D0E'/><path d='M22 70h56c0 6-6 10-12 10H34c-6 0-12-4-12-10z' fill='%23F4A93B'/></svg>" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css?v=3" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Restaurant","name":"Burger Match","servesCuisine":["Hamburguesas","Smash burgers"],
+   "address":{"@type":"PostalAddress","addressLocality":"Santa Cruz de la Sierra","addressCountry":"BO"},
+   "telephone":"+59177616377","priceRange":"Bs 13 – Bs 164","url":"https://burger-match-cookies.vercel.app/",
+   "sameAs":["https://www.instagram.com/burgermatch_bo/","https://www.tiktok.com/@burgermatch.bo"]}
+  </script>
 </head>
 <body>
-  <a class="skip" href="#main">Saltar al contenido</a>
+<a class="skip" href="#main">Saltar al contenido</a>
 
-  <div class="promo-strip" role="note">
-    <p><strong>🆕 BIG BAG</strong> — tres clásicas en una sola bolsa. Disponible en todas las sucursales <a href="#bigbag">Ver más →</a></p>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11c0-4 3.6-6 8-6s8 2 8 6z"/><path d="M3 14.5c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/><path d="M5 17.5h14a1 1 0 0 1 1 1 2 2 0 0 1-2 2H6a2 2 0 0 1-2-2 1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-scooter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7l2-6h-4M14 6h2l2 5M4 12h6v3"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M10 20v-6h4v6"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 17-3-7z"/></symbol>
+  <symbol id="i-eq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></symbol>
+</svg>
 
-  <header class="site-header" id="top">
-    <div class="wrap header-row">
-      <a class="logo" href="#top" aria-label="Burger Match, inicio">
-        <img class="logo-img" src="/media/profile.jpg" alt="" width="52" height="52" data-fallback="logo" />
-        <span class="logo-text">Burger<br/>Match</span>
+<!-- Promo ticker (filled from data.js) -->
+<div class="ticker" aria-label="Novedades"><div class="ticker__track" id="ticker"></div></div>
+
+<!-- Header -->
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <div class="hdr__row hdr__row--top">
+      <a class="brand" href="#top" aria-label="Burger Match, inicio">
+        <span class="brand__logo"><span class="brand__mono">BM</span></span>
+        <span class="brand__word">Burger Match</span>
       </a>
-      <nav class="main-nav" aria-label="Principal">
-        <a href="#menu">Menú</a>
-        <a href="#bigbag">Big Bag</a>
-        <a href="#reels">BM TV</a>
-        <a href="#club">TBMC</a>
-        <a href="#sucursales">Sucursales</a>
-      </nav>
-      <div class="header-actions">
-        <span class="open-pill" data-open-status><span class="dot-live"></span><b>Abierto</b></span>
-        <a class="btn btn-red btn-sm" href="https://wa.me/59177616377?text=Hola%20Burger%20Match!%20%F0%9F%8D%94" target="_blank" rel="noopener">Pedí ya</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú">
-          <span></span><span></span><span></span>
+      <nav class="pillnav pillnav--inline hdr__desk" aria-label="Principal (compacto)"><ul data-nav></ul></nav>
+      <div class="hdr__right hdr__desk">
+        <a class="openpill" href="#sucursales"><span class="dot" data-open-dot></span><span data-open-text>Sucursales</span></a>
+        <button class="iconbtn" type="button" data-open-chat aria-label="Ayuda: abrir chat con Mati">
+          <span class="iconbtn__ring"><svg><use href="#i-chat"/></svg></span><span class="iconbtn__label">Ayuda</span>
+        </button>
+        <button class="iconbtn" type="button" data-open-cart aria-label="Tu pedido">
+          <span class="iconbtn__ring"><svg><use href="#i-bag"/></svg></span><span class="iconbtn__label">Pedido</span>
+          <span class="count" data-count hidden>0</span>
         </button>
       </div>
     </div>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Móvil" hidden>
-      <a href="#menu">Menú</a><a href="#bigbag">Big Bag</a><a href="#reels">BM TV</a><a href="#club">TBMC</a><a href="#sucursales">Sucursales</a>
-      <button type="button" class="btn btn-red" data-open-chat>Hablar con Mati</button>
-    </nav>
-  </header>
-
-  <main id="main">
-    <!-- HERO: full-bleed video -->
-    <section class="hero" aria-label="Burger Match">
-      <div class="hero-media" aria-hidden="true">
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/media/bigmatch.jpg" data-media-video>
-          <source src="/media/bigmatch.mp4" type="video/mp4" />
-        </video>
-        <div class="hero-fallback" data-burger="bigmatch"></div>
-      </div>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <p class="kicker">Santa Cruz de la Sierra · Bolivia 🇧🇴</p>
-        <h1 class="hero-title">
-          <span class="line"><span>Aplastada</span></span>
-          <span class="line"><span>a mano.</span></span>
-          <span class="line"><span class="marker">Hecha para</span></span>
-          <span class="line"><span class="outline">hacer match.</span></span>
-        </h1>
-        <p class="hero-lede">Smash burgers de bordes crocantes, queso derretido y cero apuro en la plancha. Cuatro sucursales. Todos los días.</p>
-        <div class="cta-row">
-          <a class="btn btn-yellow" href="#menu">Ver el menú</a>
-          <a class="btn btn-ghost-light" href="#sucursales">Encontrá tu BM</a>
-        </div>
-      </div>
-      <a class="scroll-cue" href="#menu" aria-label="Bajar al menú"><span></span></a>
-    </section>
-
-    <!-- Marquee -->
-    <div class="marquee-wrap" aria-hidden="true"><div class="marquee">
-      <div class="marquee-track">
-        <span>Smash</span><i>★</i><span>Match</span><i>★</i><span>Repeat</span><i>★</i><span>Salty Pie</span><i>★</i><span>La Champi</span><i>★</i><span>Melosa</span><i>★</i><span>Big Match</span><i>★</i>
-        <span>Smash</span><i>★</i><span>Match</span><i>★</i><span>Repeat</span><i>★</i><span>Salty Pie</span><i>★</i><span>La Champi</span><i>★</i><span>Melosa</span><i>★</i><span>Big Match</span><i>★</i>
-      </div>
-    </div></div>
-
-    <!-- Stats -->
-    <section class="stats wrap" aria-label="Burger Match en números">
-      <div class="stat reveal"><b data-count="4">4</b><span>sucursales en Santa Cruz</span></div>
-      <div class="stat reveal"><b data-count="16600" data-suffix="+">16.600+</b><span>matchers en Instagram</span></div>
-      <div class="stat reveal"><b>3 días</b><span>máximo dura nuestra producción: se nos acaba</span></div>
-      <div class="stat reveal"><b>🇺🇾</b><span>Representamos a Bolivia en el Montevideo Burger Show</span></div>
-    </section>
-
-    <!-- MENU -->
-    <section class="section" id="menu" aria-labelledby="menu-title">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <div>
-            <p class="kicker kicker-red">El menú</p>
-            <h2 id="menu-title">Elegí tu <span class="marker red">match</span></h2>
-          </div>
-          <p class="section-note">Dine in · Delivery · Pick up</p>
-        </header>
-        <div class="menu-grid" data-menu></div>
-      </div>
-    </section>
-
-    <!-- BIG BAG feature -->
-    <section class="feature" id="bigbag" aria-labelledby="bigbag-title">
-      <div class="wrap feature-grid">
-        <div class="feature-media reveal">
-          <div class="photo-frame tilt">
-            <img src="/media/bigbag.jpg" alt="La Big Bag de Burger Match" loading="lazy" data-fallback="burger:bigbag" />
-            <span class="sticker sticker-yellow">¡NUEVA!</span>
-          </div>
-        </div>
-        <div class="feature-copy reveal">
-          <p class="kicker kicker-cream">Good Deal Department 🤝🏼</p>
-          <h2 id="bigbag-title">La <span class="marker">Big Bag</span></h2>
-          <p class="big-lede">Hay decisiones que es mejor no tener que tomar. Así que juntamos tres de nuestras clásicas en una sola bolsa.</p>
-          <p>Para compartir, probarlas todas o simplemente no tener que elegir. No la pensés tanto 🗣️</p>
-          <div class="cta-row">
-            <a class="btn btn-yellow" href="https://wa.me/59177616377?text=Hola!%20Quiero%20una%20BIG%20BAG%20%F0%9F%8D%94%F0%9F%8D%94%F0%9F%8D%94" target="_blank" rel="noopener">Quiero una Big Bag</a>
-            <button class="btn btn-ghost-light" type="button" data-play-reel="bigbag">▶ Ver el video</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- REELS / BM TV -->
-    <section class="section reels-section" id="reels" aria-labelledby="reels-title">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <div>
-            <p class="kicker kicker-red">BM TV</p>
-            <h2 id="reels-title">Directo de nuestro <span class="marker red">Instagram</span></h2>
-          </div>
-          <a class="btn btn-outline btn-sm" href="https://www.instagram.com/burgermatch_bo/" target="_blank" rel="noopener">@burgermatch_bo</a>
-        </header>
-      </div>
-      <div class="reels" data-reels tabindex="0" aria-label="Videos de Burger Match (deslizá)"></div>
-    </section>
-
-    <!-- BURGER SHOW story -->
-    <section class="story" aria-labelledby="story-title">
-      <div class="wrap story-grid">
-        <div class="story-copy reveal">
-          <p class="kicker kicker-yellow">Noviembre 2026 · Montevideo 🇺🇾</p>
-          <h2 id="story-title">Bolivia se metió en el <span class="marker">Burger Show</span></h2>
-          <p class="big-lede">Llevamos nuestra best seller, la <b>Salty Pie</b>, al Montevideo Burger Show en el Parque Grauert, Carrasco.</p>
-          <p>De Santa Cruz al mundo, con toda la actitud. Y antes, la Burger Week Bolivia con la Salty Pie y La Champi como protagonistas.</p>
-          <div class="collab">
-            <img src="/media/hamburgosa.jpg" alt="La HamburgOSA, collab Burger Match x OSO" loading="lazy" data-fallback="burger:hamburgosa" />
-            <div>
-              <p class="collab-tag">Collab · edición limitada</p>
-              <h3>Burger Match × OSO</h3>
-              <p>La <b>HamburgOSA</b>: dulce, salada, tartOSA. Un matrimonio que inesperadamente funcionó de maravilla.</p>
-            </div>
-          </div>
-        </div>
-        <div class="story-media reveal">
-          <div class="phone">
-            <video muted loop playsinline preload="none" poster="/media/saltypie-show.jpg" data-autoplay-visible>
-              <source src="/media/saltypie-show.mp4" type="video/mp4" />
-            </video>
-            <div class="phone-fallback" data-burger="saltypie"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TBMC -->
-    <section class="section club" id="club" aria-labelledby="club-title">
-      <div class="wrap club-grid">
-        <div class="reveal">
-          <p class="kicker kicker-red">The Burger Matchers Club</p>
-          <h2 id="club-title">Entrá al <span class="marker red">TBMC</span></h2>
-          <p class="big-lede dark">Los miembros prueban primero nuestras burgers nuevas y reciben merch exclusiva. Así nació la Melosa.</p>
-          <ol class="steps">
-            <li><b>1</b><span>Hacé un video comiendo tu burger favorita de BM y subilo a TikTok o Instagram etiquetándonos.</span></li>
-            <li><b>2</b><span>Esperá a ser seleccionado.</span></li>
-            <li><b>3</b><span>Probá antes que nadie la próxima burger y recibí tu merch 🦺</span></li>
-          </ol>
-          <div class="cta-row">
-            <a class="btn btn-red" href="https://www.instagram.com/burgermatch_bo/" target="_blank" rel="noopener">Etiquetanos en Instagram</a>
-            <a class="btn btn-outline" href="https://www.tiktok.com/@burgermatch.bo" target="_blank" rel="noopener">TikTok</a>
-          </div>
-        </div>
-        <div class="club-card reveal" aria-hidden="true">
-          <p class="club-card-top">TBMC</p>
-          <p class="club-card-name">The Burger<br/>Matchers Club</p>
-          <p class="club-card-foot">Miembro · Santa Cruz <span>★★★</span></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SUCURSALES -->
-    <section class="section sucursales" id="sucursales" aria-labelledby="suc-title">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <div>
-            <p class="kicker kicker-red">Sucursales</p>
-            <h2 id="suc-title">Abiertos hoy. Mañana. <span class="marker red">Y todos los días.</span></h2>
-          </div>
-        </header>
-        <div class="branch-grid" data-branches></div>
-        <p class="small center">Dine in, delivery y pick up en todas las sucursales. Promos no disponibles en PedidosYa.</p>
-      </div>
-    </section>
-
-    <!-- IG wall -->
-    <section class="ig-wall" aria-labelledby="ig-title">
-      <div class="ig-grid" data-ig-grid aria-hidden="true"></div>
-      <div class="ig-overlay">
-        <h2 id="ig-title">Seguinos <span class="marker">@burgermatch_bo</span></h2>
-        <p>Lanzamientos, collabs y el detrás de escena de la plancha.</p>
-        <div class="cta-row center-row">
-          <a class="btn btn-yellow" href="https://www.instagram.com/burgermatch_bo/" target="_blank" rel="noopener">Instagram</a>
-          <a class="btn btn-ghost-light" href="https://www.tiktok.com/@burgermatch.bo" target="_blank" rel="noopener">TikTok</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div>
-        <p class="footer-logo">Burger Match</p>
-        <p>Smash burgers en Santa Cruz de la Sierra, Bolivia.</p>
-      </div>
-      <nav aria-label="Pie de página"><a href="#menu">Menú</a><a href="#bigbag">Big Bag</a><a href="#club">TBMC</a><a href="#sucursales">Sucursales</a></nav>
-      <div>
-        <p><a href="https://wa.me/59177616377" target="_blank" rel="noopener">WhatsApp 776-16377</a></p>
-        <p><a href="https://www.instagram.com/burgermatch_bo/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@burgermatch.bo" target="_blank" rel="noopener">TikTok</a></p>
+    <div class="hdr__mob">
+      <button class="burger" type="button" data-open-menu aria-expanded="false" aria-controls="mpanel">
+        <span class="burger__lines"><span></span></span><span class="iconbtn__label">Menú</span>
+      </button>
+      <a class="startpill" href="#pedir">Empezar pedido</a>
+      <div class="hdr__right">
+        <button class="iconbtn mob-help" type="button" data-open-chat aria-label="Ayuda: abrir chat con Mati">
+          <span class="iconbtn__ring"><svg><use href="#i-chat"/></svg></span><span class="iconbtn__label">Ayuda</span>
+        </button>
+        <button class="iconbtn" type="button" data-open-cart aria-label="Tu pedido">
+          <span class="iconbtn__ring"><svg><use href="#i-bag"/></svg></span><span class="iconbtn__label">Pedido</span>
+          <span class="count" data-count hidden>0</span>
+        </button>
       </div>
     </div>
-    <p class="wrap legal">© <span data-year></span> Burger Match. Todos los derechos reservados.</p>
-  </footer>
+    <nav class="pillnav" aria-label="Principal"><ul data-nav></ul></nav>
+  </div>
+</header>
 
-  <!-- Reel lightbox -->
-  <div class="lightbox" data-lightbox hidden>
-    <button type="button" class="icon-btn light lb-close" data-lb-close aria-label="Cerrar video">✕</button>
-    <video controls playsinline data-lb-video></video>
-    <p class="lb-caption" data-lb-caption></p>
+<div class="mpanel" id="mpanel" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+  <div class="mpanel__top">
+    <span class="brand"><span class="brand__logo"><span class="brand__mono">BM</span></span><span class="brand__word">Burger Match</span></span>
+    <button class="xbtn" type="button" data-close-menu aria-label="Cerrar menú"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <nav data-mnav aria-label="Menú móvil"></nav>
+  <div class="checker"></div>
+</div>
+
+<main id="main">
+<!-- ============ HERO: promo carousel ============ -->
+<section class="hero" id="top" aria-roledescription="carousel" aria-label="Promos de Burger Match">
+  <h1 class="sr-only">Burger Match · smash burgers en Santa Cruz de la Sierra, Bolivia</h1>
+  <div class="slides" id="slides">
+
+    <!-- 1. Big Bag (star combo) · price [PY] -->
+    <article class="slide slide--red is-active" data-tone="dark" role="group" aria-roledescription="slide" aria-label="1 de 5: Big Bag">
+      <div class="slide__bg"></div>
+      <div class="wrap slide__inner">
+        <div class="slide__copy">
+          <span class="kicker">Good Deal Department</span>
+          <h2 class="slide__title">Big Bag <span>las clásicas</span></h2>
+          <div class="price"><span class="price__cur">Bs</span><span class="price__num">164</span><span class="price__desc">Cheese Burger, Bacon Cheese Burger y Americana, todas simples, en una sola bolsa.</span></div>
+          <div class="ctas"><button class="btn btn--accent btn--lg" data-add="bigbag">Agregar al pedido</button><a class="btn btn--ghost btn--lg" href="#combos">Ver combos</a></div>
+        </div>
+        <div class="slide__media">
+          <div class="ticket" data-media="assets/hero/slide-bigbag.webp" data-alt="Big Bag de Burger Match">
+            <div class="ticket__in"><div class="ticket__big">3 en<br>1 bolsa</div>
+              <ul class="ticket__list"><li>Cheese Burger</li><li>Bacon Cheese Burger</li><li>Americana</li></ul></div>
+          </div>
+          <div class="sticker" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><circle cx="50" cy="50" r="50" fill="#ffc21a"/><text font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#1c0b08" font-family="DM Sans, sans-serif"><textPath href="#circ">SMASH BURGERS · BURGER MATCH · SCZ ·</textPath></text></svg>
+            <span class="sticker__core">Good<br>deal</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Menú MedioDía [MD] -->
+    <article class="slide slide--cream" data-tone="light" role="group" aria-roledescription="slide" aria-label="2 de 5: Menú MedioDía" inert>
+      <div class="slide__bg"></div>
+      <div class="wrap slide__inner">
+        <div class="slide__copy">
+          <span class="kicker">11 a 17 h · BM Equipetrol</span>
+          <h2 class="slide__title">Menú <span>MedioDía</span></h2>
+          <div class="price"><span class="price__cur">Bs</span><span class="price__num">49</span><span class="price__desc">Tu burger simple en combo con gaseosa chiki. Doble a <b>Bs 59</b>. Todos los días.</span></div>
+          <div class="ctas"><a class="btn btn--primary btn--lg" href="#mediodia">Elegí tu burger</a><a class="btn btn--outline btn--lg" href="#sucursales">Cómo llegar</a></div>
+        </div>
+        <div class="slide__media">
+          <div class="ticket ticket--cream ticket--split" data-media="assets/hero/slide-mediodia.webp" data-alt="Menú MedioDía">
+            <div class="ticket__in"><div class="ticket__big">Burger<br>+ chiki</div>
+              <ul class="ticket__list"><li>Bacon Cheese · Americana</li><li>1/4 de Libra · Honey Chick</li><li>Munchies · Eggsplosion</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Big Match (signature) [PY] -->
+    <article class="slide slide--wine" data-tone="dark" role="group" aria-roledescription="slide" aria-label="3 de 5: Big Match" inert>
+      <div class="slide__bg"></div>
+      <div class="wrap slide__inner">
+        <div class="slide__copy">
+          <span class="kicker">La de la casa</span>
+          <h2 class="slide__title">Big <span>Match</span></h2>
+          <div class="price"><span class="price__cur">Bs</span><span class="price__num">74</span><span class="price__desc">Doble medallón de 120 g, cheddar, lechuga, pepinillos, cebolla picada y salsa Big Match.</span></div>
+          <div class="ctas"><button class="btn btn--accent btn--lg" data-add="bigmatch">Agregar al pedido</button><a class="btn btn--ghost btn--lg" href="#menu">Ver menú</a></div>
+        </div>
+        <div class="slide__media">
+          <div class="reelcard" data-video="assets/hero/bigmatch-hd">
+            <div class="ticket ticket--wine" style="width:100%;height:100%;border-radius:0;aspect-ratio:auto;box-shadow:none"><div class="ticket__in"><div class="ticket__big" style="font-size:3.4rem">Big<br>Match</div><div class="ticket__small">2 × 120 g</div></div></div>
+          </div>
+          <div class="blob">¡Probá la Big Match!<small>salsa Big Match de la casa</small></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. Combo Hambre (to share) [PY] -->
+    <article class="slide slide--red" data-tone="dark" role="group" aria-roledescription="slide" aria-label="4 de 5: Combo Hambre" inert>
+      <div class="slide__bg"></div>
+      <div class="wrap slide__inner">
+        <div class="slide__copy">
+          <span class="kicker">Para compartir… ¿o no?</span>
+          <h2 class="slide__title">Combo <span>Hambre</span></h2>
+          <div class="price"><span class="price__cur">Bs</span><span class="price__num">111</span><span class="price__desc">Bacon Cheese Burger simple, 5 Chicken Tenders y una porción de papas.</span></div>
+          <div class="ctas"><button class="btn btn--accent btn--lg" data-add="hambre">Agregar al pedido</button><a class="btn btn--ghost btn--lg" href="#combos">Ver combos</a></div>
+        </div>
+        <div class="slide__media">
+          <div class="ticket ticket--mustard" data-media="assets/hero/slide-hambre.webp" data-alt="Combo Hambre">
+            <div class="ticket__in"><div class="ticket__big">Ham<br>bre</div>
+              <ul class="ticket__list"><li>Bacon Cheese Burger</li><li>5 Chicken Tenders</li><li>Papas</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. La Bomba (premium) [PY] -->
+    <article class="slide slide--slate" data-tone="dark" role="group" aria-roledescription="slide" aria-label="5 de 5: La Bomba" inert>
+      <div class="slide__bg"></div>
+      <div class="wrap slide__inner">
+        <div class="slide__copy">
+          <span class="kicker">La que lo tiene todo</span>
+          <h2 class="slide__title">La <span>Bomba</span></h2>
+          <div class="price"><span class="price__cur">Bs</span><span class="price__num">74</span><span class="price__desc">Doble: cheddar, bacon, cebolla crispy, lechuga, tomate, salsa Match y salsa Smoke. Simple a Bs 64.</span></div>
+          <div class="ctas"><button class="btn btn--accent btn--lg" data-add="bomba-d">Agregar al pedido</button><a class="btn btn--ghost btn--lg" href="#menu">Ver dobles</a></div>
+        </div>
+        <div class="slide__media">
+          <div class="ticket ticket--wine" data-media="assets/hero/slide-bomba.webp" data-alt="La Bomba">
+            <div class="ticket__in"><div class="ticket__big">Boom.</div>
+              <ul class="ticket__list"><li>Bacon + cebolla crispy</li><li>Lechuga + tomate</li><li>Match + Smoke</li></ul></div>
+          </div>
+          <div class="blob" style="left:auto;right:2%;bottom:4%">2 salsas<small>Match + Smoke</small></div>
+        </div>
+      </div>
+    </article>
   </div>
 
-  <!-- AI RECEPTIONIST -->
-  <button class="chat-fab" type="button" data-open-chat aria-label="Abrir chat con Mati, tu asistente">
-    <span class="fab-face" aria-hidden="true">🍔</span>
-    <span class="fab-label">¿Qué pido hoy?</span>
-  </button>
-  <section class="chat" data-chat aria-label="Chat con Mati" aria-hidden="true">
-    <header class="chat-head">
-      <div class="chat-avatar" aria-hidden="true">🍔</div>
-      <div>
-        <p class="chat-name">Mati · Burger Match</p>
-        <p class="chat-status"><span class="dot-live"></span> En línea · responde al toque</p>
+  <div class="hero__ui">
+    <div class="wrap">
+      <div class="dots" role="tablist" aria-label="Elegí una promo" id="dots"></div>
+      <p class="terms">Precios en Bs · en sucursal o por WhatsApp · no válidos en PedidosYa</p>
+    </div>
+  </div>
+
+  <aside class="qrcard" id="qrcard" aria-label="Pedí por WhatsApp">
+    <button type="button" aria-label="Ocultar" data-close-qr>✕</button>
+    <img src="/assets/brand/qr-whatsapp.svg" width="104" height="104" alt="Código QR para escribir a Burger Match por WhatsApp" />
+    ¡Pedí por WhatsApp!
+  </aside>
+
+  <div class="checker"></div>
+
+  <form class="orderbox" id="orderbox" aria-labelledby="ob-title">
+    <h2 id="ob-title">¿Dónde querés tu pedido?</h2>
+    <div class="seg" role="group" aria-label="Tipo de pedido">
+      <button type="button" aria-pressed="true" data-ob-svc="delivery"><svg><use href="#i-scooter"/></svg>Delivery</button>
+      <button type="button" aria-pressed="false" data-ob-svc="pickup"><svg><use href="#i-store"/></svg>Pick up</button>
+    </div>
+    <div class="orderbox__row">
+      <label class="sr-only" for="ob-branch">Sucursal</label>
+      <select class="select" id="ob-branch" data-branch-select></select>
+      <button class="btn btn--dark" type="submit">Empezar →</button>
+    </div>
+    <p class="status" data-status-line><span class="dot"></span><span></span></p>
+  </form>
+</section>
+
+<!-- ============ Promos rail ============ -->
+<section class="promos" id="promos" aria-labelledby="promos-title">
+  <h2 class="promos__title" id="promos-title">Descubrí nuestras promos</h2>
+  <div class="rail-wrap">
+    <button class="arrow arrow--l" type="button" data-rail-prev="promorail" aria-label="Anterior"><svg><use href="#i-l"/></svg></button>
+    <div class="rail" id="promorail"></div>
+    <button class="arrow arrow--r" type="button" data-rail-next="promorail" aria-label="Siguiente"><svg><use href="#i-r"/></svg></button>
+  </div>
+  <a class="seeall" href="https://www.instagram.com/burgermatch_bo/" target="_blank" rel="noopener">Ver todas las promos en Instagram ↗</a>
+</section>
+
+<!-- ============ Menú MedioDía ============ -->
+<section class="section section--cream" id="mediodia" aria-labelledby="md-title">
+  <div class="wrap midday">
+    <div class="reveal">
+      <p class="eyebrow">Todos los días · 11 a 17 h</p>
+      <h2 class="display" id="md-title">Menú <span class="hl">MedioDía</span></h2>
+      <p class="subline">Porfin abrimos en horario continuo 🥹 Elegí entre 6 burgers en combo con gaseosa chiki a un precio especial (!!!). Solo en BM Equipetrol.</p>
+    </div>
+    <div class="midday__card reveal" id="mdcard"></div>
+  </div>
+</section>
+
+<!-- ============ Spotlight ============ -->
+<section class="section section--deep" id="destacada" aria-labelledby="spot-title">
+  <div class="wrap spot">
+    <div class="spot__art reveal">
+      <div class="ticket ticket--mustard" style="margin-inline:auto"><div class="ticket__in"><div class="ticket__big">Big<br>Match</div><div class="ticket__small">la que le da nombre a la casa</div></div></div>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">La insignia</p>
+      <h2 class="display" id="spot-title">Doble smash, <span class="hl">salsa Big Match</span></h2>
+      <p class="lede">Dos medallones de 120 g aplastados en la plancha, cheddar, lechuga, pepinillos, cebolla picada y nuestra salsa Big Match.</p>
+      <div class="spot__price"><small>Bs</small>74</div>
+      <button class="btn btn--accent btn--lg" data-add="bigmatch">Agregar al pedido</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Menu ============ -->
+<section class="section section--cream" id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">El menú</p>
+      <h2 class="display" id="menu-title">Smash, cheddar y <span class="hl">cero vueltas</span></h2>
+      <p class="subline">Todas con medallón smash de 120 g. Simple con uno, doble con dos.</p>
+    </div>
+    <div class="coins reveal">
+      <div class="coin"><b>1</b><span>Simple<br><small>1 medallón · 120 g</small></span></div>
+      <div class="coin"><b>2</b><span>Doble<br><small>2 medallones · 240 g</small></span></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Categorías" id="tabs"></div>
+    <div class="mlist collapsed" id="mlist" role="tabpanel"></div>
+    <button class="btn btn--outline seemore" type="button" id="seemore" hidden></button>
+    <div class="addons" id="addons"></div>
+  </div>
+</section>
+
+<!-- ============ Combos + featured ============ -->
+<section class="section section--wine" id="combos" aria-labelledby="combos-title">
+  <div class="wrap">
+    <div class="head head--row reveal">
+      <div><p class="eyebrow">Good Deal Department</p>
+      <h2 class="display" id="combos-title">Combos para <span class="hl">no elegir</span></h2></div>
+    </div>
+    <div class="combos" id="combolist"></div>
+    <div class="featured" id="featured"></div>
+    <p class="fine">Precios en bolivianos. Promos válidas en sucursal y por WhatsApp, no en PedidosYa.</p>
+  </div>
+</section>
+
+<!-- ============ Reels ============ -->
+<section class="section section--red" id="reels" aria-labelledby="reels-title">
+  <div class="wrap head head--row reveal">
+    <div><p class="eyebrow">BM TV</p><h2 class="display" id="reels-title">Mirá cómo <span class="hl">aplastamos</span></h2></div>
+    <div class="ctrls"><button class="arrow" type="button" data-rail-prev="reelrail" aria-label="Anterior"><svg><use href="#i-l"/></svg></button><button class="arrow" type="button" data-rail-next="reelrail" aria-label="Siguiente"><svg><use href="#i-r"/></svg></button></div>
+  </div>
+  <div class="rail" id="reelrail"></div>
+</section>
+
+<!-- ============ WhatsApp funnel ============ -->
+<section class="section section--wine" id="pedir" aria-labelledby="f-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Pedí por WhatsApp</p>
+      <h2 class="display" id="f-title">Tu pedido en <span class="hl">4 pasos</span></h2>
+    </div>
+    <div class="funnel">
+      <form id="funnel" novalidate>
+        <ol class="steps" aria-label="Pasos"><li class="on"><b>1</b>Qué</li><li><b>2</b>Detalle</li><li><b>3</b>Tus datos</li><li><b>4</b>Enviar</li></ol>
+
+        <fieldset class="fstep on" data-step="1" style="border:0;padding:0;margin:0">
+          <legend class="sr-only">Paso 1</legend>
+          <h3>¿Qué necesitás?</h3>
+          <div class="choices">
+            <button type="button" class="choice" data-intent="delivery"><b>🛵 Delivery</b><span>Te lo llevamos</span></button>
+            <button type="button" class="choice" data-intent="pickup"><b>🛍️ Pick up</b><span>Pasás a recoger</span></button>
+            <button type="button" class="choice" data-intent="event"><b>🎉 Reserva o evento</b><span>Mesa o grupo grande</span></button>
+            <button type="button" class="choice" data-intent="question"><b>💬 Consulta</b><span>Preguntá lo que quieras</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="fstep" data-step="2" style="border:0;padding:0;margin:0">
+          <legend class="sr-only">Paso 2</legend>
+          <div data-for="order">
+            <h3>Armá tu pedido</h3>
+            <div class="minicart" id="fcart"></div>
+            <div class="picker" id="picker"></div>
+          </div>
+          <div data-for="event" hidden>
+            <h3>Contanos del evento</h3>
+            <div class="row2">
+              <div class="field"><label for="f-date">Fecha</label><input class="input" type="date" id="f-date" /></div>
+              <div class="field"><label for="f-guests">Personas</label><input class="input" type="number" min="1" max="500" id="f-guests" inputmode="numeric" /></div>
+            </div>
+            <div class="field"><label for="f-occasion">Ocasión</label><input class="input" id="f-occasion" placeholder="Cumple, oficina, after…" /></div>
+          </div>
+          <div data-for="question" hidden>
+            <h3>¿Sobre qué es?</h3>
+            <div class="field"><label for="f-topic">Tema</label>
+              <select class="input" id="f-topic"><option>Menú y precios</option><option>Sucursales y horarios</option><option>The Burger Matchers Club</option><option>Trabajo con nosotros</option><option>Otro</option></select></div>
+            <button type="button" class="btn btn--accent btn--sm" data-open-chat>Preguntale a Mati ✨</button>
+          </div>
+          <p class="err" data-err="2" role="alert"></p>
+          <div class="fnav"><button type="button" class="btn btn--ghost" data-back>← Atrás</button><button type="button" class="btn btn--accent" data-next>Seguir →</button></div>
+        </fieldset>
+
+        <fieldset class="fstep" data-step="3" style="border:0;padding:0;margin:0">
+          <legend class="sr-only">Paso 3</legend>
+          <h3>Tus datos</h3>
+          <div class="row2">
+            <div class="field"><label for="f-name">Nombre</label><input class="input" id="f-name" autocomplete="given-name" required /></div>
+            <div class="field"><label for="f-phone">WhatsApp</label><input class="input" id="f-phone" inputmode="tel" autocomplete="tel" placeholder="7XXXXXXX" required /><span class="hint">8 dígitos, para seguir tu pedido</span></div>
+          </div>
+          <div class="field"><label for="f-branch">Sucursal</label><select class="input" id="f-branch" data-branch-select data-with-callcenter></select></div>
+          <div data-for="delivery" hidden>
+            <div class="field"><label for="f-address">Dirección</label><input class="input" id="f-address" autocomplete="street-address" placeholder="Barrio, calle, número" /></div>
+            <div class="field"><label for="f-ref">Referencia</label><input class="input" id="f-ref" placeholder="Portón negro, frente a…" /></div>
+          </div>
+          <span class="flabel">¿Para cuándo?</span>
+          <div class="chips" style="margin:8px 0 14px" role="group" aria-label="Para cuándo">
+            <button type="button" class="chip" aria-pressed="true" data-when="asap">Lo antes posible</button>
+            <button type="button" class="chip" aria-pressed="false" data-when="later">Programar</button>
+            <input class="input" type="time" id="f-time" style="width:auto;padding:7px 12px" hidden aria-label="Hora" />
+          </div>
+          <div class="field"><label for="f-note">Nota (opcional)</label><input class="input" id="f-note" placeholder="Sin pepinillos, salsa aparte…" /></div>
+          <p class="err" data-err="3" role="alert"></p>
+          <div class="fnav"><button type="button" class="btn btn--ghost" data-back>← Atrás</button><button type="button" class="btn btn--accent" data-next>Revisar →</button></div>
+        </fieldset>
+
+        <fieldset class="fstep" data-step="4" style="border:0;padding:0;margin:0">
+          <legend class="sr-only">Paso 4</legend>
+          <h3>Revisá y enviá</h3>
+          <div class="review" id="review"></div>
+          <p class="err" data-err="4" role="alert" aria-live="polite"></p>
+          <div class="fnav"><button type="button" class="btn btn--ghost" data-back>← Atrás</button><button type="submit" class="btn btn--whatsapp btn--lg"><svg width="20" height="20"><use href="#i-wa"/></svg>Enviar por WhatsApp</button></div>
+          <div class="okcard" id="okcard" hidden aria-live="polite"></div>
+        </fieldset>
+      </form>
+
+      <div class="phone" aria-hidden="true">
+        <div class="phone__screen">
+          <div class="phone__bar"><span class="brand__logo"><span class="brand__mono">BM</span></span><div><b>Burger Match</b><span data-phone-branch>en línea</span></div></div>
+          <div class="phone__body">
+            <div class="bubble bubble--in">¡Hola! 🍔 Somos Burger Match. ¿Qué se te antoja hoy?<time>19:02</time></div>
+            <div class="bubble bubble--out" id="phonemsg">Hola Burger Match! Quiero hacer un pedido 🍔<time>19:03</time></div>
+          </div>
+        </div>
       </div>
-      <button type="button" class="icon-btn light" data-close-chat aria-label="Cerrar chat">✕</button>
-    </header>
-    <div class="chat-log" data-chat-log role="log" aria-live="polite"></div>
-    <div class="chat-quick" data-chat-quick></div>
-    <form class="chat-form" data-chat-form>
-      <label for="chat-input" class="sr-only">Escribí tu mensaje</label>
-      <input id="chat-input" autocomplete="off" maxlength="500" placeholder="Escribí tu pregunta…" />
-      <button type="submit" aria-label="Enviar">➤</button>
-    </form>
-  </section>
+    </div>
+  </div>
+</section>
 
-  <div class="toast" data-toast role="status" aria-live="polite"></div>
+<!-- ============ Branches ============ -->
+<section class="section section--cream" id="sucursales" aria-labelledby="b-title">
+  <div class="wrap">
+    <div class="head head--row reveal">
+      <div><p class="eyebrow">Sucursales</p><h2 class="display" id="b-title">4 lugares, <span class="hl">lunes a lunes</span></h2></div>
+      <p class="nowpill" data-nowpill><span class="dot"></span><span></span></p>
+    </div>
+    <div class="bgrid" id="branches"></div>
+    <div class="band reveal">
+      <div><h3>Dine-In, Delivery y Pick up</h3><p>En todas las sucursales. Las promos de la web no aplican en PedidosYa.</p></div>
+      <a class="btn btn--dark" href="#pedir">Pedir por WhatsApp →</a>
+    </div>
+  </div>
+</section>
 
-  <script src="/app.js" defer></script>
-  <script src="/receptionist.js" defer></script>
+<!-- ============ TBMC ============ -->
+<section class="section section--mustard" id="club" aria-labelledby="club-title">
+  <div class="wrap club">
+    <div class="reveal">
+      <p class="eyebrow">TBMC</p>
+      <h2 class="display" id="club-title">The Burger <span style="color:var(--red)">Matchers Club</span></h2>
+      <ol id="clubsteps"></ol>
+      <a class="btn btn--dark btn--lg" href="https://www.instagram.com/p/DcmctuNh8OA/" target="_blank" rel="noopener">Quiero entrar ↗</a>
+    </div>
+    <div class="melosa reveal">
+      <span class="badge">Solo para miembros</span>
+      <h3>Melosa</h3>
+      <p>Mozzarella, mermelada de tocino y mayo japonesa. Con o sin jalapeños. La primera burger nueva del menú en años, primero para el club.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Story ============ -->
+<section class="section section--wine" id="historia" aria-labelledby="s-title">
+  <div class="wrap story">
+    <div class="story__media reveal" data-video="assets/video/behind"><div class="story__mono">Smash<br>since<br>day 1</div></div>
+    <div class="reveal" id="story"></div>
+  </div>
+</section>
+
+<!-- ============ Instagram feed ============ -->
+<section class="section section--cream" id="instagram" aria-labelledby="ig-title">
+  <div class="wrap">
+    <div class="head head--row reveal">
+      <div><p class="eyebrow">@burgermatch_bo</p><h2 class="display" id="ig-title">Seguinos en <span class="hl">Instagram</span></h2></div>
+      <a class="btn btn--primary" href="https://www.instagram.com/burgermatch_bo/" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-ig"/></svg>Seguir</a>
+    </div>
+    <div class="feed" id="feed"></div>
+  </div>
+</section>
+</main>
+
+<!-- ============ Footer ============ -->
+<footer>
+  <div class="checker"></div>
+  <div class="foot">
+    <div class="wrap">
+      <p class="foot__sign">¡Nos vemos en<br>Burger Match!</p>
+      <button class="btn btn--primary" type="button" data-open-chat>Ayuda ›</button>
+      <div class="fgroups" id="fgroups"></div>
+      <p class="foot__small">Equipetrol 11:00–23:00 · Beni, Radial 19 y La Chonta 18:00–23:00 · Santa Cruz de la Sierra · © <span data-year></span> Burger Match</p>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="wrap">
+      <p class="bar__l">Bolivia · WhatsApp <a href="tel:+59177616377">776-16377</a></p>
+      <a class="brand" href="#top"><span class="brand__logo"><span class="brand__mono">BM</span></span><span class="brand__word">Burger Match</span></a>
+      <div class="bar__r">
+        <a href="https://www.instagram.com/burgermatch_bo/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+        <a href="https://wa.me/59177616377" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+        <a href="tel:+59177616377" aria-label="Llamar"><svg><use href="#i-phone"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+  <div class="drawer__head"><h2 id="cart-title">Tu pedido</h2><button class="xbtn" type="button" data-close-cart aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></div>
+  <div class="drawer__body" id="cartbody"></div>
+  <div class="drawer__foot">
+    <div class="total"><span>Total</span><b id="carttotal">Bs 0</b></div>
+    <a class="btn btn--primary btn--block btn--lg" href="#pedir" data-checkout>Seguir con el pedido →</a>
+  </div>
+</aside>
+
+<!-- Assistant -->
+<button class="aibtn" type="button" data-open-chat id="aibtn" aria-label="Abrir chat con Mati">
+  <span class="brand__logo"><span class="brand__mono">BM</span></span>
+  <span class="aibtn__txt"><b>Mati ✨</b><span><span class="dot dot--open"></span>¿Te ayudo a pedir?</span></span>
+</button>
+<section class="chat" id="chat" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+  <div class="chat__head">
+    <span class="brand__logo"><span class="brand__mono">BM</span></span>
+    <div><b id="chat-title">Mati</b><span><span class="dot dot--open"></span>Asistente de pedidos</span></div>
+    <button class="xbtn" type="button" data-close-chat aria-label="Cerrar chat"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="chat__log" id="chatlog" aria-live="polite"></div>
+  <div class="voice" id="voicebar" hidden>
+    <svg><use href="#i-eq"/></svg><span class="voice__status" id="voicestatus">Tocá el micrófono y hablá</span>
+    <label class="switch"><input type="checkbox" id="handsfree" /> Manos libres</label>
+  </div>
+  <form class="chat__form" id="chatform">
+    <label class="sr-only" for="chatinput">Escribí tu mensaje</label>
+    <input id="chatinput" autocomplete="off" placeholder="Escribí acá… ej: una Big Match y una Pepsi" maxlength="600" />
+    <button class="mic" type="button" id="mic" aria-label="Hablar" hidden><svg><use href="#i-mic"/></svg></button>
+    <button class="send" type="submit" aria-label="Enviar"><svg><use href="#i-send"/></svg></button>
+  </form>
+  <p class="disclaimer">Mati es una IA y puede equivocarse. Confirmá tu pedido por WhatsApp.</p>
+</section>
+
+<!-- Mobile action bar -->
+<div class="mbar hide" id="mbar">
+  <button class="mbar__ai" type="button" data-open-chat aria-label="Abrir chat con Mati"><span class="brand__logo"><span class="brand__mono">BM</span></span></button>
+  <button class="mbar__cart" type="button" data-open-cart id="mbarcart"><svg><use href="#i-bag"/></svg><span>Pedido</span></button>
+  <a class="btn btn--accent" href="#pedir">Pedir por WhatsApp →</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/js/data.js?v=3"></script>
+<script src="/js/config.js?v=3"></script>
+<script src="/js/app.js?v=3"></script>
 </body>
 </html>
