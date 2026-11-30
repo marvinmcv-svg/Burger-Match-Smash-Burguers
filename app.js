@@ -1,342 +1,228 @@
-/* Burger Match Cookies — storefront logic (no framework, no build step) */
+/* Burger Match — site logic (no framework, no build step)
+   Real content comes from @burgermatch_bo posts. Media files live in /media;
+   anything missing falls back to an illustrated burger so the page never looks broken. */
 (() => {
   "use strict";
 
   const WHATSAPP = "59177616377";
-  const fmt = (n) => `Bs. ${n}`;
+  const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
-  /* ---------------- Catalog ---------------- */
-  // Prices are in bolivianos (Bs.). Edit here to update the whole site + the receptionist.
-  const PRODUCTS = [
-    { id: "clasica", name: "Clásica Chocolate Chunk", cat: "clasicas", price: 18, desc: "Manteca tostada, azúcar morena y trozos de chocolate semi-amargo. La que empezó todo.", badge: "Más pedida", look: { base: "#D9A15A", edge: "#B97A37", chunks: ["#3B2314", "#4E2E1A"] } },
-    { id: "doble-choco", name: "Doble Chocolate", cat: "clasicas", price: 20, desc: "Masa de cacao intenso con chocolate blanco y negro. Para los chocolateros sin remedio.", look: { base: "#5A3320", edge: "#3E2214", chunks: ["#F4E7D3", "#2A160B"] } },
-    { id: "red-velvet", name: "Red Velvet", cat: "clasicas", price: 20, desc: "Red velvet suave con chips de chocolate blanco y un toque de queso crema.", look: { base: "#B3262A", edge: "#8C1B1F", chunks: ["#FFF4E2", "#F7EBD8"] } },
-    { id: "mani", name: "Maní & Chocolate", cat: "clasicas", price: 20, desc: "Mantequilla de maní, maní tostado y chocolate de leche. Salado-dulce perfecto.", look: { base: "#C98D4E", edge: "#A56E35", chunks: ["#3B2314", "#E8C48C"] } },
-    { id: "nutella-bomb", name: "Nutella Bomb", cat: "rellenas", price: 24, desc: "Rellena con un corazón de Nutella que se derrite. Calentala 10 segundos. De nada.", badge: "Rellena", look: { base: "#7A4A2A", edge: "#5B341C", chunks: ["#2A160B", "#C9A77D"], drizzle: "#3B2314" } },
-    { id: "dulce-de-leche", name: "Dulce de Leche", cat: "rellenas", price: 24, desc: "Masa de vainilla rellena de dulce de leche y una pizca de sal marina encima.", look: { base: "#E2B270", edge: "#C38D47", chunks: ["#B06A28", "#FFF4E2"], drizzle: "#B9732E" } },
-    { id: "pistacho", name: "Pistacho Real", cat: "rellenas", price: 26, desc: "Crema de pistacho por dentro, chocolate blanco y pistachos picados por fuera.", badge: "Premium", look: { base: "#D7B979", edge: "#B89A5C", chunks: ["#7FA14A", "#F6EEDC"], drizzle: "#8DB255" } },
-    { id: "smoke-smores", name: "Smoke Match S'mores", cat: "especiales", price: 22, desc: "Marshmallow tostado al soplete, galleta graham y chocolate. Inspirada en nuestra Smoke Match.", badge: "Nueva", look: { base: "#C58C52", edge: "#9F6A36", chunks: ["#3B2314", "#3B2314"], mallow: true } },
-    { id: "biscoff", name: "Lotus Biscoff", cat: "especiales", price: 24, desc: "Galleta Lotus triturada en la masa y crema Biscoff encima. Caramelo especiado.", look: { base: "#C9884A", edge: "#A66A30", chunks: ["#8A5524", "#E7B77A"], drizzle: "#A0622A" } },
-    { id: "cookies-cream", name: "Cookies & Cream", cat: "especiales", price: 22, desc: "Masa blanca con trozos de galleta de chocolate y chocolate blanco.", look: { base: "#EFE2CB", edge: "#D6C3A3", chunks: ["#1F1A17", "#2C2520"] } },
-    { id: "copoazu", name: "Copoazú & Chocolate Blanco", cat: "especiales", price: 24, desc: "Sabor del oriente boliviano: copoazú, chocolate blanco y ralladura de limón.", badge: "Hecho en Bolivia", look: { base: "#E7C27E", edge: "#C9A15A", chunks: ["#FFF6E6", "#F2D27A"], sprinkles: ["#F2C230", "#FFF4E2"] } },
-    { id: "leche-fria", name: "Leche fría", cat: "bebidas", price: 8, desc: "El match obligatorio de cualquier cookie. 300 ml bien helada.", emoji: "🥛" },
-    { id: "chocolatada", name: "Leche chocolatada", cat: "bebidas", price: 12, desc: "Leche con cacao boliviano, fría o caliente.", emoji: "🍫" },
-    { id: "cafe", name: "Café americano", cat: "bebidas", price: 10, desc: "Café de los Yungas, tostado medio. Ideal con la Doble Chocolate.", emoji: "☕" },
+  /* ---------------- Menu (from Instagram captions) ---------------- */
+  const MENU = [
+    { id: "bigmatch", name: "Big Match", desc: "La que le da nombre a la casa. Tu plan perfecto para el finde.", tags: ["La de la casa"], media: "bigmatch", feature: true,
+      art: { patties: 2, cheese: true, lettuce: true, onion: true } },
+    { id: "saltypie", name: "Salty Pie", desc: "Nuestra best seller. La que llevamos a representar a Bolivia en el Montevideo Burger Show.", tags: ["Best seller ⭐", "Burger Week"], media: "saltypie-champi",
+      art: { patties: 2, cheese: true, sauce: "#C9762B" } },
+    { id: "champi", name: "La Champi", desc: "La favorita de muchos. Protagonista de la Burger Week junto a la Salty Pie.", tags: ["Favorita 💘"], media: "saltypie-champi",
+      art: { patties: 1, cheese: true, mushrooms: true } },
+    { id: "melosa", name: "Melosa", desc: "Mozzarella, mermelada de tocino y mayo japonesa. Pedila con o sin jalapeños.", tags: ["Nueva ❤️‍🔥"], media: "melosa", feature: true,
+      art: { patties: 2, mozzarella: true, bacon: true, jalapeno: true } },
+    { id: "cheese", name: "Cheese Burger", desc: "Larga vida a la Cheese Burger 💛 Simple, perfecta, siempre.", tags: ["Clásica"], media: "cheese",
+      art: { patties: 2, cheese: true } },
+    { id: "smoke", name: "Smoke Match", desc: "Ahumada, con carácter. Para los que buscan algo más intenso.", tags: ["Clásica"], media: null,
+      art: { patties: 2, cheese: true, bacon: true, sauce: "#5A2A12" } },
+    { id: "bigbag", name: "Big Bag", desc: "Tres de nuestras clásicas en una sola bolsa. Para compartir o no tener que elegir.", tags: ["Good Deal 🤝🏼"], media: "bigbag",
+      art: { patties: 2, cheese: true, lettuce: true } },
   ];
-  const BOX_SIZES = { 4: 64, 6: 90, 12: 168 };
-  const BOX_FLAVORS = PRODUCTS.filter((p) => p.cat === "clasicas" || p.cat === "especiales");
-  const byId = (id) => PRODUCTS.find((p) => p.id === id);
 
-  /* ---------------- Cookie illustration (SVG) ---------------- */
-  function rng(seed) {
-    let h = 2166136261;
-    for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-    return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; };
+  const BRANCHES = [
+    { id: "equipetrol", name: "BM Equipetrol", open: 11, close: 23, note: "Horario continuo", star: true, maps: "Burger Match Equipetrol Santa Cruz de la Sierra" },
+    { id: "beni", name: "BM Beni", open: 18, close: 23, note: "Km 8,5 carretera al Norte, entrada a Las Praderas, puesto Nº 5", maps: "Burger Match Beni Santa Cruz de la Sierra" },
+    { id: "radial19", name: "BM Radial 19", open: 18, close: 23, note: "Todos los días", maps: "Burger Match Radial 19 Santa Cruz de la Sierra" },
+    { id: "chonta", name: "BM La Chonta", open: 18, close: 23, note: "Todos los días", maps: "Burger Match La Chonta Santa Cruz de la Sierra" },
+  ];
+
+  const REELS = [
+    { media: "bigmatch", title: "Big Match", cap: "Te dejo un plan para tu finde 🍔" },
+    { media: "bigbag", title: "What's in my Big Bag?", cap: "Disponible en todas nuestras sucursales ❤️‍🔥" },
+    { media: "melosa", title: "Melosa", cap: "Después de años, una nueva burger en el menú" },
+    { media: "classics", title: "Good Deal Department", cap: "The classics all together 🍔🍔🍔" },
+    { media: "saltypie-show", title: "Burger Show 🇺🇾", cap: "Bolivia se mete en el Burger Show" },
+    { media: "tbmc", title: "TBMC", cap: "The Burger Matchers Club, oficialmente abierto" },
+    { media: "osa", title: "HamburgOSA", cap: "Burger Match × OSO: una cOSA de locos" },
+    { media: "behind", title: "Detrás de escena", cap: "Nuestra producción rota cada 3 días porque se nos acaba (!!!)" },
+    { media: "teorias", title: "¿Teorías?", cap: "Queremos leer sus teorías 🧐" },
+  ];
+
+  const IG_GRID = ["bigbag", "bigmatch", "melosa", "hamburgosa", "classics", "saltypie-show", "burgerweek", "cheese", "osa-reel", "teorias", "nov13", "saltypie-champi"];
+
+  /* ---------------- Burger illustration (fallback art) ---------------- */
+  function burgerSVG(a = {}) {
+    const parts = [];
+    let y = 150; // build bottom-up
+    const layer = (svg) => parts.push(svg);
+    layer(`<ellipse cx="120" cy="214" rx="96" ry="9" fill="rgba(0,0,0,.35)"/>`);
+    layer(`<path d="M30 ${y + 30}h180c0 16-16 28-36 28H66c-20 0-36-12-36-28z" fill="#E8962F"/>`);
+    y = 168;
+    for (let i = 0; i < (a.patties || 1); i++) {
+      y -= 22;
+      layer(`<path d="M24 ${y + 6}q8-8 18-4 10-8 20-2 10-8 20-2 10-8 20-2 10-8 20-2 10-8 20-2 10-8 20-2 10-8 20-2 10-6 16 2v14q-6 10-16 6-10 8-20 2-10 8-20 2-10 8-20 2-10 8-20 2-10 8-20 2-10 8-20 2-10 8-20 2-10 6-18-4z" fill="#4A2513"/>`);
+      if (a.cheese) layer(`<path d="M28 ${y}h184l-10 12-14-4-12 16-12-12-20 18-12-18-18 14-12-14-18 16-12-16-16 10-10-12-14 6z" fill="#FFC928"/>`);
+      if (a.mozzarella) layer(`<path d="M28 ${y}h184c-8 10-20 8-26 18-6-10-20-6-26 4-8-10-22-8-30 6-6-12-22-10-30 2-8-12-22-10-30 0-8-10-18-10-24-6z" fill="#FFF3DA"/>`);
+    }
+    y -= 4;
+    if (a.bacon) layer(`<path d="M30 ${y}q20-12 40 0t40 0 40 0 40 0 30 0v8q-15-12-30 0t-40 0-40 0-40 0-40 0z" fill="#9C2E16"/>`);
+    if (a.mushrooms) layer([40, 78, 116, 154, 186].map((x) => `<path d="M${x} ${y + 2}q12-18 24 0z" fill="#B98A5E"/><rect x="${x + 9}" y="${y + 1}" width="6" height="8" rx="2" fill="#E8D5B8"/>`).join(""));
+    if (a.jalapeno) layer([50, 96, 142, 182].map((x) => `<circle cx="${x}" cy="${y - 2}" r="9" fill="#3E8A2A"/><circle cx="${x}" cy="${y - 2}" r="4" fill="#9FD06B"/>`).join(""));
+    if (a.sauce) layer(`<path d="M30 ${y}q30 14 60 2t60 4 60-4v6H30z" fill="${a.sauce}"/>`);
+    if (a.onion) layer(`<path d="M34 ${y - 4}h172" stroke="#F2E6FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="20 10"/>`);
+    if (a.lettuce) layer(`<path d="M22 ${y}q12-12 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0v6H22z" fill="#5FAE2E"/>`);
+    const top = y - 6;
+    layer(`<path d="M26 ${top}C26 ${top - 62} 70 ${top - 96} 120 ${top - 96}S214 ${top - 62} 214 ${top}z" fill="#F4A93B"/>`);
+    layer(`<path d="M26 ${top}h188v-6H26z" fill="#D9862A"/>`);
+    layer([[72, top - 58], [104, top - 74], [138, top - 72], [168, top - 54], [90, top - 40], [128, top - 46], [154, top - 30]].map(([x, yy]) => `<ellipse cx="${x}" cy="${yy}" rx="5" ry="3" fill="#FFF5E6" transform="rotate(-20 ${x} ${yy})"/>`).join(""));
+    layer(`<path d="M60 ${top - 66}q30-24 60-26" stroke="#fff" stroke-opacity=".35" stroke-width="8" fill="none" stroke-linecap="round"/>`);
+    return `<svg viewBox="0 0 240 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${parts.join("")}</svg>`;
   }
-  const svgCache = new Map();
-  function cookieSVG(id) {
-    if (svgCache.has(id)) return svgCache.get(id);
-    const p = byId(id);
-    if (!p || !p.look) return "";
-    const L = p.look, r = rng(id);
-    // wobbly outline
-    const pts = [];
-    for (let i = 0; i < 28; i++) {
-      const a = (i / 28) * Math.PI * 2, rad = 88 + r() * 7;
-      pts.push(`${(100 + Math.cos(a) * rad).toFixed(1)},${(100 + Math.sin(a) * rad).toFixed(1)}`);
-    }
-    let s = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${p.name}">`;
-    s += `<defs><radialGradient id="g-${id}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="${L.base}"/><stop offset="1" stop-color="${L.edge}"/></radialGradient></defs>`;
-    s += `<polygon points="${pts.join(" ")}" fill="url(#g-${id})" stroke="${L.edge}" stroke-width="3" stroke-linejoin="round"/>`;
-    // cracks
-    for (let i = 0; i < 5; i++) {
-      const x = 50 + r() * 100, y = 50 + r() * 100;
-      s += `<path d="M${x} ${y} q ${8 - r() * 16} ${6 - r() * 12} ${14 - r() * 28} ${4 - r() * 8}" stroke="${L.edge}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".55"/>`;
-    }
-    if (L.drizzle) {
-      let d = "M38 70";
-      for (let i = 0; i < 6; i++) d += ` q ${12 + r() * 10} ${-18 + r() * 8} ${24} ${18 + r() * 14}`;
-      s += `<path d="${d}" stroke="${L.drizzle}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9" transform="rotate(${-20 + r() * 40} 100 100)"/>`;
-    }
-    // chunks
-    const n = 11;
-    for (let i = 0; i < n; i++) {
-      const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 66;
-      const x = 100 + Math.cos(a) * d, y = 100 + Math.sin(a) * d, w = 9 + r() * 11, h = 7 + r() * 9;
-      const c = L.chunks[i % L.chunks.length];
-      s += `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - h / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${c}" transform="rotate(${(r() * 90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
-    }
-    if (L.mallow) {
-      for (let i = 0; i < 4; i++) {
-        const x = 60 + r() * 80, y = 60 + r() * 80;
-        s += `<ellipse cx="${x}" cy="${y}" rx="15" ry="11" fill="#FFF8EE"/><ellipse cx="${x + 3}" cy="${y + 3}" rx="10" ry="6" fill="#D9A15A" opacity=".75"/>`;
-      }
-    }
-    if (L.sprinkles) {
-      for (let i = 0; i < 18; i++) {
-        const x = 35 + r() * 130, y = 35 + r() * 130;
-        if ((x - 100) ** 2 + (y - 100) ** 2 > 78 ** 2) continue;
-        s += `<rect x="${x}" y="${y}" width="9" height="3" rx="1.5" fill="${L.sprinkles[i % 2]}" transform="rotate(${r() * 180} ${x} ${y})"/>`;
-      }
-    }
-    s += `<ellipse cx="72" cy="62" rx="26" ry="12" fill="#fff" opacity=".12" transform="rotate(-30 72 62)"/></svg>`;
-    svgCache.set(id, s);
-    return s;
-  }
-  function paintCookies(root = document) {
-    root.querySelectorAll("[data-cookie]").forEach((el) => {
-      if (!el.dataset.painted) { el.innerHTML = cookieSVG(el.dataset.cookie); el.dataset.painted = "1"; }
+  const ART = Object.fromEntries(MENU.map((m) => [m.id, m.art]));
+  ART.bigbag = { patties: 2, cheese: true, lettuce: true };
+  ART.hamburgosa = { patties: 1, mozzarella: true, sauce: "#E05A7A" };
+  const artFor = (key) => burgerSVG(ART[key] || ART.bigmatch);
+  const artDiv = (key) => `<div class="burger-art">${artFor(key)}</div>`;
+
+  /* <img data-fallback="burger:key"> → swap to art if the file is missing */
+  function wireImgFallbacks(root = document) {
+    root.querySelectorAll("img[data-fallback]").forEach((img) => {
+      const swap = () => {
+        const fb = img.dataset.fallback;
+        if (fb === "logo") { img.replaceWith(Object.assign(document.createElement("span"), { className: "logo-img", innerHTML: burgerSVG(ART.bigmatch) })); return; }
+        img.outerHTML = artDiv(fb.split(":")[1]);
+      };
+      if (img.complete && img.naturalWidth === 0) swap(); else img.addEventListener("error", swap, { once: true });
     });
   }
+  document.querySelectorAll("[data-burger]").forEach((el) => (el.innerHTML = artFor(el.dataset.burger)));
 
-  /* ---------------- Toast ---------------- */
-  const toastEl = document.querySelector("[data-toast]");
-  let toastT;
-  function toast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    clearTimeout(toastT);
-    toastT = setTimeout(() => toastEl.classList.remove("show"), 2400);
+  /* ---------------- Media existence check ---------------- */
+  const exists = new Map();
+  function has(path) {
+    if (!exists.has(path)) exists.set(path, fetch(path, { method: "HEAD" }).then((r) => r.ok && !(r.headers.get("content-type") || "").includes("text/html")).catch(() => false));
+    return exists.get(path);
   }
 
-  /* ---------------- Storage helpers ---------------- */
-  const store = {
-    get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
-  };
-
-  /* ---------------- Cart ---------------- */
-  // line: { key, id, qty } for products; { key, box: {size, items:[ids]}, qty } for boxes
-  let cart = store.get("bm-cart", []);
-  let mode = "delivery";
-  const lineInfo = (l) => {
-    if (l.box) {
-      const counts = {};
-      l.box.items.forEach((id) => (counts[id] = (counts[id] || 0) + 1));
-      const detail = Object.entries(counts).map(([id, c]) => `${c}× ${byId(id)?.name ?? id}`).join(", ");
-      return { name: `Match Box de ${l.box.size}`, price: BOX_SIZES[l.box.size], detail, art: "📦" };
-    }
-    const p = byId(l.id);
-    return p ? { name: p.name, price: p.price, detail: "", art: p.look ? cookieSVG(p.id) : p.emoji } : null;
-  };
-  const cartCount = () => cart.reduce((n, l) => n + l.qty, 0);
-  const cartTotal = () => cart.reduce((n, l) => n + (lineInfo(l)?.price ?? 0) * l.qty, 0);
-
-  function saveCart() { store.set("bm-cart", cart); renderCart(); }
-  function bump() {
-    const b = document.querySelector(".cart-btn");
-    b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
-  }
-  function addToCart(id, qty = 1, { silent = false } = {}) {
-    const p = byId(id);
-    if (!p) return false;
-    const line = cart.find((l) => l.id === id);
-    if (line) line.qty += qty; else cart.push({ key: id, id, qty });
-    saveCart(); bump();
-    if (!silent) toast(`${p.name} agregada 🍪`);
-    return true;
-  }
-  function addBox(size, items) {
-    cart.push({ key: `box-${Date.now()}`, box: { size, items: [...items] }, qty: 1 });
-    saveCart(); bump(); toast(`Match Box de ${size} agregada 📦`);
-  }
-
-  const cartEl = document.querySelector("[data-cart]");
-  const scrim = document.querySelector("[data-scrim]");
-  const itemsEl = document.querySelector("[data-cart-items]");
-  let lastFocus;
-  function renderCart() {
-    document.querySelectorAll("[data-cart-count]").forEach((e) => (e.textContent = cartCount()));
-    document.querySelector("[data-cart-total]").textContent = fmt(cartTotal());
-    document.querySelector("[data-checkout]").disabled = cart.length === 0;
-    if (!cart.length) {
-      itemsEl.innerHTML = `<div class="empty"><div class="big">🍪</div><p><b>Tu caja está vacía.</b><br/>Las cookies no se comen solas.</p><a class="btn btn-red btn-sm" href="#menu" data-close-cart>Ver el menú</a></div>`;
-      return;
-    }
-    itemsEl.innerHTML = cart.map((l) => {
-      const i = lineInfo(l);
-      if (!i) return "";
-      return `<div class="line" data-key="${l.key}">
-        <div class="line-art">${i.art}</div>
-        <div><h4>${i.name}</h4>${i.detail ? `<small>${i.detail}</small>` : `<small>${fmt(i.price)} c/u</small>`}
-          <div class="stepper"><button type="button" data-step="-1" aria-label="Quitar uno">−</button><span>${l.qty}</span><button type="button" data-step="1" aria-label="Agregar uno">+</button></div>
-        </div>
-        <div class="line-price">${fmt(i.price * l.qty)}</div>
-      </div>`;
-    }).join("");
-  }
-  itemsEl.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-step]");
-    if (!b) return;
-    const key = b.closest(".line").dataset.key;
-    const l = cart.find((x) => x.key === key);
-    l.qty += Number(b.dataset.step);
-    if (l.qty <= 0) cart = cart.filter((x) => x !== l);
-    saveCart();
-  });
-  function openCart() {
-    lastFocus = document.activeElement;
-    scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add("show"));
-    cartEl.classList.add("open"); cartEl.setAttribute("aria-hidden", "false"); cartEl.focus();
-  }
-  function closeCart() {
-    scrim.classList.remove("show"); cartEl.classList.remove("open"); cartEl.setAttribute("aria-hidden", "true");
-    setTimeout(() => (scrim.hidden = true), 300);
-    lastFocus?.focus?.();
-  }
-  document.addEventListener("click", (e) => {
-    if (e.target.closest("[data-open-cart]")) openCart();
-    if (e.target.closest("[data-close-cart]") || e.target === scrim) closeCart();
-    const add = e.target.closest("[data-add]");
-    if (add) {
-      addToCart(add.dataset.add);
-      if (add.classList.contains("add-btn")) {
-        add.classList.add("added"); add.innerHTML = "✓ Listo";
-        setTimeout(() => { add.classList.remove("added"); add.innerHTML = "+ Agregar"; }, 1300);
-      }
-    }
-  });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && cartEl.classList.contains("open")) closeCart(); });
-  document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
-    mode = b.dataset.mode;
-    document.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
-  }));
-  function orderText() {
-    const lines = cart.map((l) => {
-      const i = lineInfo(l);
-      return `• ${l.qty}× ${i.name}${i.detail ? ` (${i.detail})` : ""} — ${fmt(i.price * l.qty)}`;
-    });
-    return `¡Hola Burger Match! 🍪 Quiero hacer este pedido de cookies:\n\n${lines.join("\n")}\n\nTotal: ${fmt(cartTotal())}\nEntrega: ${mode === "delivery" ? "Delivery (te paso mi ubicación)" : "Retiro en local"}\n\nPedido hecho desde la web.`;
-  }
-  document.querySelector("[data-checkout]").addEventListener("click", () => {
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderText())}`, "_blank", "noopener");
-  });
-
-  /* ---------------- Product grid ---------------- */
-  const grid = document.querySelector("[data-products]");
-  let filter = "todas";
-  function renderProducts() {
-    const list = PRODUCTS.filter((p) => filter === "todas" || p.cat === filter);
-    grid.innerHTML = list.map((p, i) => `
-      <article class="card" style="animation-delay:${i * 40}ms">
-        <div class="card-art">
-          ${p.badge ? `<span class="badge ${p.cat === "rellenas" ? "mustard" : ""}">${p.badge}</span>` : ""}
-          ${p.look ? `<div class="cookie-wrap">${cookieSVG(p.id)}</div>` : `<div class="drink" aria-hidden="true">${p.emoji}</div>`}
-        </div>
-        <div class="card-body">
-          <h3>${p.name}</h3>
-          <p>${p.desc}</p>
-          <div class="card-meta"><span class="price">${fmt(p.price)}</span>
-            <button class="add-btn" type="button" data-add="${p.id}" aria-label="Agregar ${p.name}">+ Agregar</button></div>
-        </div>
-      </article>`).join("");
-  }
-  function setFilter(f) {
-    filter = f;
-    document.querySelectorAll("[data-filter]").forEach((c) => c.classList.toggle("is-on", c.dataset.filter === f));
-    renderProducts();
-  }
-  document.querySelectorAll("[data-filter]").forEach((c) => c.addEventListener("click", () => setFilter(c.dataset.filter)));
-  document.querySelectorAll("[data-filter-link]").forEach((a) => a.addEventListener("click", () => setFilter(a.dataset.filterLink)));
-
-  /* ---------------- Box builder ---------------- */
-  let boxSize = 6, boxItems = [];
-  const tray = document.querySelector("[data-tray]");
-  const flavorsEl = document.querySelector("[data-flavors]");
-  const boxStatus = document.querySelector("[data-box-status]");
-  const boxAdd = document.querySelector("[data-box-add]");
-  flavorsEl.innerHTML = BOX_FLAVORS.map((p) => `<button type="button" class="flavor" data-flavor="${p.id}"><span class="mini">${cookieSVG(p.id)}</span>${p.name.replace(" Chocolate Chunk", "")}<span class="qty"></span></button>`).join("");
-  function renderBox() {
-    tray.dataset.size = boxSize;
-    tray.innerHTML = Array.from({ length: boxSize }, (_, i) => {
-      const id = boxItems[i];
-      return id ? `<div class="slot filled"><div>${cookieSVG(id)}</div><button type="button" data-remove="${i}" aria-label="Quitar ${byId(id).name}">✕</button></div>` : `<div class="slot" aria-hidden="true"></div>`;
-    }).join("");
-    flavorsEl.querySelectorAll("[data-flavor]").forEach((b) => {
-      const c = boxItems.filter((x) => x === b.dataset.flavor).length;
-      b.querySelector(".qty").textContent = c || "";
-    });
-    const left = boxSize - boxItems.length;
-    boxStatus.textContent = left ? `Faltan ${left} de ${boxSize} · ${fmt(BOX_SIZES[boxSize])}` : `¡Caja lista! · ${fmt(BOX_SIZES[boxSize])}`;
-    boxAdd.disabled = left !== 0;
-  }
-  flavorsEl.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-flavor]");
-    if (!b) return;
-    if (boxItems.length >= boxSize) return toast("¡Caja llena! Quitá una o agregala al carrito.");
-    boxItems.push(b.dataset.flavor); renderBox();
-  });
-  tray.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-remove]");
-    if (b) { boxItems.splice(Number(b.dataset.remove), 1); renderBox(); }
-  });
-  document.querySelectorAll("[data-size]").forEach((b) => b.addEventListener("click", () => {
-    boxSize = Number(b.dataset.size); boxItems = boxItems.slice(0, boxSize);
-    document.querySelectorAll("[data-size]").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
-    renderBox();
-  }));
-  document.querySelector("[data-box-random]").addEventListener("click", () => {
-    while (boxItems.length < boxSize) boxItems.push(BOX_FLAVORS[Math.floor(Math.random() * BOX_FLAVORS.length)].id);
-    renderBox();
-  });
-  boxAdd.addEventListener("click", () => { addBox(boxSize, boxItems); boxItems = []; renderBox(); openCart(); });
-
-  /* ---------------- Hero carousel ---------------- */
+  /* ---------------- Hero video ---------------- */
   const hero = document.querySelector(".hero");
-  const slides = [...hero.querySelectorAll(".slide")];
-  const dots = [...hero.querySelectorAll(".dots button")];
-  const pauseBtn = hero.querySelector("[data-hero-pause]");
-  let cur = 0, timer, paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function go(i) {
-    cur = (i + slides.length) % slides.length;
-    slides.forEach((s, k) => { s.classList.toggle("is-active", k === cur); s.setAttribute("aria-hidden", String(k !== cur)); s.inert = k !== cur; });
-    dots.forEach((d, k) => d.setAttribute("aria-selected", String(k === cur)));
-    hero.dataset.current = cur;
+  const heroVid = hero.querySelector("video");
+  has("/media/bigmatch.mp4").then((ok) => { if (!ok) hero.classList.add("no-media"); });
+  heroVid.addEventListener("error", () => hero.classList.add("no-media"), true);
+
+  /* ---------------- Menu ---------------- */
+  const menuEl = document.querySelector("[data-menu]");
+  menuEl.innerHTML = MENU.map((m) => `
+    <article class="menu-card reveal${m.feature ? " feature-card" : ""}" id="burger-${m.id}">
+      <div class="mc-media">${m.media ? `<img src="/media/${m.media}.jpg" alt="${m.name}" loading="lazy" data-fallback="burger:${m.id}" />` : artDiv(m.id)}</div>
+      <div class="mc-tags">${m.tags.map((t, i) => `<span class="tag${i ? "" : " red"}">${t}</span>`).join("")}</div>
+      <div class="mc-body">
+        <h3>${m.name}</h3>
+        <p>${m.desc}</p>
+        <div class="mc-actions">
+          <a class="btn btn-yellow" href="${wa(`¡Hola Burger Match! Quiero pedir una ${m.name} 🍔`)}" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </div>
+    </article>`).join("");
+
+  /* ---------------- Reels ---------------- */
+  const reelsEl = document.querySelector("[data-reels]");
+  reelsEl.innerHTML = REELS.map((r, i) => `
+    <button type="button" class="reel" data-reel="${i}" aria-label="Ver video: ${r.title}">
+      <img src="/media/${r.media}.jpg" alt="" loading="lazy" data-fallback="burger:${r.media.split("-")[0]}" />
+      <video muted loop playsinline preload="none" data-src="/media/${r.media}.mp4"></video>
+      <span class="reel-play" aria-hidden="true">▶</span>
+      <span class="reel-meta"><b>${r.title}</b><span>${r.cap}</span></span>
+    </button>`).join("");
+  reelsEl.querySelectorAll(".reel").forEach((el) => {
+    const v = el.querySelector("video");
+    el.addEventListener("pointerenter", async () => {
+      if (matchMedia("(hover: none)").matches) return;
+      if (!v.src) { if (!(await has(v.dataset.src))) return; v.src = v.dataset.src; }
+      v.play().then(() => el.classList.add("playing")).catch(() => {});
+    });
+    el.addEventListener("pointerleave", () => { v.pause(); el.classList.remove("playing"); });
+    el.addEventListener("click", () => openReel(REELS[el.dataset.reel]));
+  });
+
+  /* ---------------- Lightbox ---------------- */
+  const lb = document.querySelector("[data-lightbox]");
+  const lbVid = lb.querySelector("video");
+  async function openReel(r) {
+    const src = `/media/${r.media}.mp4`;
+    if (!(await has(src))) { window.open("https://www.instagram.com/burgermatch_bo/", "_blank", "noopener"); return; }
+    lbVid.src = src; lbVid.poster = `/media/${r.media}.jpg`;
+    lb.querySelector("[data-lb-caption]").textContent = r.cap;
+    lb.hidden = false; lbVid.play().catch(() => {});
+    lb.querySelector("[data-lb-close]").focus();
   }
-  function play() { clearInterval(timer); if (!paused) timer = setInterval(() => go(cur + 1), 6500); }
-  dots.forEach((d, k) => d.addEventListener("click", () => { go(k); play(); }));
-  pauseBtn.addEventListener("click", () => {
-    paused = !paused; pauseBtn.textContent = paused ? "▶" : "❚❚";
-    pauseBtn.setAttribute("aria-label", paused ? "Reanudar carrusel" : "Pausar carrusel"); play();
+  function closeReel() { lbVid.pause(); lbVid.removeAttribute("src"); lbVid.load(); lb.hidden = true; }
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest("[data-lb-close]")) closeReel(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) closeReel(); });
+  document.querySelectorAll("[data-play-reel]").forEach((b) => b.addEventListener("click", () => openReel(REELS.find((r) => r.media === b.dataset.playReel))));
+
+  /* ---------------- Story phone video ---------------- */
+  document.querySelectorAll("[data-autoplay-visible]").forEach(async (v) => {
+    const src = v.querySelector("source")?.src;
+    const phone = v.closest(".phone");
+    if (!src || !(await has(new URL(src).pathname))) { phone?.classList.add("no-media"); return; }
+    new IntersectionObserver(([en]) => (en.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .4 }).observe(v);
   });
-  hero.addEventListener("pointerenter", () => clearInterval(timer));
-  hero.addEventListener("pointerleave", play);
-  let x0 = null;
-  hero.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
-  hero.addEventListener("touchend", (e) => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1)); play(); }
-    x0 = null;
-  });
+
+  /* ---------------- Branches + live open status (Bolivia, UTC-4) ---------------- */
+  function boliviaHour() {
+    const now = new Date();
+    const h = (now.getUTCHours() - 4 + 24) % 24;
+    return h + now.getUTCMinutes() / 60;
+  }
+  const isOpen = (b, h = boliviaHour()) => h >= b.open && h < b.close;
+  const fmtH = (h) => `${h > 12 ? h - 12 : h} ${h >= 12 ? "pm" : "am"}`;
+  function renderBranches() {
+    document.querySelector("[data-branches]").innerHTML = BRANCHES.map((b) => {
+      const open = isOpen(b);
+      return `<article class="branch reveal in${b.star ? " star" : ""}${open ? "" : " closed"}">
+        <span class="status"><span class="dot-live"></span>${open ? "Abierto ahora" : `Abre a las ${fmtH(b.open)}`}</span>
+        <h3>${b.name}</h3>
+        <p class="hrs">${fmtH(b.open)} – ${fmtH(b.close)}<small>${b.note}</small></p>
+        <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.maps)}" target="_blank" rel="noopener">Cómo llegar</a>
+      </article>`;
+    }).join("");
+    const anyOpen = BRANCHES.some((b) => isOpen(b));
+    const pill = document.querySelector("[data-open-status]");
+    pill.classList.toggle("closed", !anyOpen);
+    pill.querySelector("b").textContent = anyOpen ? "Abierto ahora" : "Abrimos 11 am";
+  }
+  renderBranches();
+  setInterval(renderBranches, 60_000);
+
+  /* ---------------- IG wall ---------------- */
+  document.querySelector("[data-ig-grid]").innerHTML = IG_GRID.map((k) => `<div><img src="/media/${k}.jpg" alt="" loading="lazy" data-fallback="burger:${k.split("-")[0]}" /></div>`).join("");
+
+  /* ---------------- Reveal + counters ---------------- */
+  wireImgFallbacks();
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in");
+    const c = en.target.querySelector("[data-count]");
+    if (c && !c.dataset.done) {
+      c.dataset.done = 1;
+      const end = Number(c.dataset.count), suf = c.dataset.suffix || "", t0 = performance.now();
+      const tick = (t) => { const p = Math.min((t - t0) / 1400, 1), v = Math.round(end * (1 - (1 - p) ** 3)); c.textContent = v.toLocaleString("es-BO") + (p === 1 ? suf : ""); if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }
+    io.unobserve(en.target);
+  }), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
   /* ---------------- Mobile nav ---------------- */
   const toggle = document.querySelector(".menu-toggle");
   const mnav = document.getElementById("mobile-nav");
-  toggle.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(open)); mnav.hidden = !open;
-  });
+  toggle.addEventListener("click", () => { const o = toggle.getAttribute("aria-expanded") !== "true"; toggle.setAttribute("aria-expanded", String(o)); mnav.hidden = !o; });
   mnav.addEventListener("click", (e) => { if (e.target.closest("a,button")) { toggle.setAttribute("aria-expanded", "false"); mnav.hidden = true; } });
 
-  /* ---------------- Club form ---------------- */
-  document.querySelector("[data-club-form]").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const phone = e.target.phone.value.trim();
-    const note = document.querySelector("[data-club-note]");
-    note.textContent = "¡Listo! Te escribimos por WhatsApp para activar tu Match Club. 🎉";
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`¡Hola! Quiero unirme al Match Club 🍪 Mi número: +591 ${phone}`)}`, "_blank", "noopener");
-    e.target.reset();
-  });
+  /* ---------------- Toast ---------------- */
+  const toastEl = document.querySelector("[data-toast]");
+  let tt;
+  const toast = (m) => { toastEl.textContent = m; toastEl.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove("show"), 2400); };
 
-  /* ---------------- Boot ---------------- */
   document.querySelector("[data-year]").textContent = new Date().getFullYear();
-  paintCookies();
-  renderProducts();
-  renderBox();
-  renderCart();
-  go(0); play();
 
-  // Public API for the AI receptionist
-  window.BM = { PRODUCTS, BOX_SIZES, WHATSAPP, byId, addToCart, openCart, closeCart, cartCount, cartTotal, cookieSVG, toast, setFilter };
+  // Public API for the receptionist
+  window.BM = { MENU, BRANCHES, WHATSAPP, wa, isOpen, boliviaHour, toast };
 })();

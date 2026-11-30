@@ -1,8 +1,8 @@
 {
-  "name": "burger-match-cookies",
+  "name": "burger-match",
   "version": "1.0.0",
   "private": true,
-  "description": "Burger Match Cookies storefront with Mati, the AI receptionist",
+  "description": "Burger Match smash burger site with Mati, the AI receptionist",
   "type": "module",
   "engines": { "node": "22.x" },
   "dependencies": {

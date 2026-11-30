@@ -49,7 +49,7 @@ export default async function handler(req, res) {
     });
 
     if (response.stop_reason === "refusal") {
-      return res.status(200).json({ reply: "Mejor te ayuda alguien del equipo por WhatsApp. 🍪 [[WHATSAPP]]" });
+      return res.status(200).json({ reply: "Mejor te ayuda alguien del equipo por WhatsApp. 🍔 [[WHATSAPP]]" });
     }
     const reply = response.content
       .filter((b) => b.type === "text")

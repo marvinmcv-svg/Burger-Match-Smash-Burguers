@@ -1,8 +1,8 @@
-# Mati — AI Receptionist for Burger Match Cookies
+# Mati — AI Receptionist for Burger Match
 
-Mati is the chat assistant on the cookie store (the 🍪 button, bottom-right). It answers customer
-questions, recommends cookies, and puts "add to cart" buttons right in the conversation so the visitor
-can go from question to WhatsApp order in a few taps.
+Mati is the chat assistant on the site (the 🍔 button, bottom-right). It answers customer questions,
+recommends burgers, knows which branches are open right now, and puts "Pedir por WhatsApp" buttons
+right in the conversation.
 
 ## How it works
 
@@ -19,34 +19,30 @@ Without it the widget still works using the built-in FAQ.
 ## Persona
 
 - Name: **Mati**. Voice: friendly cruceño Spanish using *vos*, short WhatsApp-style replies, max one emoji.
-- Recommends concretely (one or two products with price), never pushy.
+- Recommends concretely (one or two burgers), never pushy.
 - Switches language if the customer writes in another language.
 
-## What Mati knows
+## What Mati knows (from @burgermatch_bo posts)
 
-- Hours: Mon–Sun 18:00–23:00; Sat–Sun also 11:00–15:00.
-- Sucursal Norte: Km 8.5 carretera al Norte, entrada a Las Praderas, puesto Nº 5, Santa Cruz.
-- WhatsApp 776-16377 · Instagram @burgermatch_bo · TikTok @burgermatch.bo.
-- Full cookie & drink menu with prices, Match Box sizes, promos, Match Club, payment methods.
+- Branches: BM Equipetrol, BM Beni (Km 8.5 carretera al Norte, Las Praderas, puesto Nº 5), BM Radial 19, BM La Chonta.
+- Hours: every day 6–11 pm; BM Equipetrol non-stop 11 am–11 pm. The widget sends the current Santa Cruz time so Mati knows who's open.
+- Dine in, delivery and pick up; promos not valid on PedidosYa. WhatsApp 776-16377.
+- Menu: Big Match, Salty Pie (best seller, Montevideo Burger Show), La Champi, Melosa (mozzarella, bacon jam, Japanese mayo, optional jalapeños), Cheese Burger, Smoke Match, Big Bag.
+- The Burger Matchers Club (how to join) and past collabs (HamburgOSA with OSO).
 
 ## Guardrails
 
-- Uses only the facts in `api/_prompt.js`; never invents prices, products, promos or delivery times.
-- Allergens: all cookies contain gluten, dairy and egg; kitchen handles peanuts, hazelnut, pistachio.
-  Mati never says something is safe for an allergy and sends those questions to WhatsApp.
-- Never collects payment details. Unknowns (stock, events, complaints, invoices, big orders) → WhatsApp.
-- Stays on Burger Match topics.
+- Uses only the facts in `api/_prompt.js`; never invents prices, ingredients, addresses or promos. Prices → WhatsApp.
+- No allergen info is on file, so Mati never says something is safe for an allergy and sends those questions to WhatsApp.
+- Doesn't take orders or payments in chat; orders are confirmed on WhatsApp.
 
 ## Action tags
 
-Mati can end a reply with tags the widget turns into buttons (the customer decides whether to tap):
-
-- `[[ADD:<product-id>:<qty>]]` — add a product to the cart
-- `[[BOX]]` — jump to the Match Box builder
-- `[[CART]]` — open the cart to confirm the order
+- `[[ORDER:<burger-id>]]` — WhatsApp order button for that burger
+- `[[MENU]]`, `[[BRANCHES]]`, `[[CLUB]]` — jump to that section
 - `[[WHATSAPP]]` — chat with the team
 
 ## Updating
 
-Change prices/products in **both** `app.js` (`PRODUCTS`) and `api/_prompt.js` (`CATALOG`), and update hours or
-promos in `api/_prompt.js` and `index.html`.
+Change menu items in **both** `app.js` (`MENU`) and `api/_prompt.js`. Branch hours live in `BRANCHES` in `app.js`
+and in `api/_prompt.js`.

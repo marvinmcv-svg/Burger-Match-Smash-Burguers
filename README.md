@@ -1,36 +1,30 @@
-# Burger Match Cookies 🍪
+# Burger Match 🍔
 
-Cookie storefront for [Burger Match](https://www.instagram.com/burgermatch_bo/) (Santa Cruz de la Sierra, Bolivia).
-Bold, red, chunky-type layout in the spirit of big fast-food brand sites, with an original Burger Match identity.
+Website for [Burger Match](https://www.instagram.com/burgermatch_bo/), smash burgers in Santa Cruz de la Sierra, Bolivia.
+Layout inspired by big fast-food brand sites (Wendy's), built around Burger Match's own Instagram content.
 
-## Features
+## What's on the page
 
-- Hero carousel (auto-play, pause, swipe, reduced-motion aware)
-- Menu with category filters; every cookie is a generated SVG illustration (no stock photos needed)
-- **Match Box builder** — pick 4/6/12 and fill the box flavor by flavor (or "Sorprendeme")
-- Cart drawer saved in the browser, delivery or pickup, **checkout straight to WhatsApp** with the full order
-- Promos, Match Club sign-up (via WhatsApp), hours, location, socials
-- **Mati, the AI receptionist** — see [RECEPTIONIST.md](RECEPTIONIST.md)
+- Full-screen video hero, scrolling marquee, animated stats
+- Menu from real posts: Big Match, Salty Pie, La Champi, Melosa, Cheese Burger, Smoke Match, Big Bag. Each one has a "Pedir por WhatsApp" button
+- Big Bag feature, **BM TV** reel wall (plays on hover, full-screen on tap), Montevideo Burger Show story + OSO collab
+- The Burger Matchers Club (TBMC) section
+- 4 branches with **live open/closed status** in Bolivia time (Equipetrol 11 am–11 pm, others 6–11 pm)
+- **Mati, the AI receptionist**: see [RECEPTIONIST.md](RECEPTIONIST.md)
+
+## Photos & videos
+
+Drop files into `media/` using the names in [media/README.md](media/README.md). Anything missing shows an illustrated burger instead.
 
 ## Stack
 
 Plain HTML/CSS/JS (no build step) + one Vercel serverless function (`api/chat.js`) using the Anthropic SDK.
+Deployed on Vercel (project `burger-match-cookies`, auto-deploys on push). Set `ANTHROPIC_API_KEY` in the
+Vercel project to turn on AI replies; without it the chat uses its built-in FAQ.
 
-## Run locally
+## Please review before promoting
 
-```bash
-npm install
-npx vercel dev
-```
-
-(Opening `index.html` with any static server also works; the chat then uses its built-in FAQ.)
-
-## Deploy
-
-Deployed on Vercel. Set `ANTHROPIC_API_KEY` in the project's environment variables to turn on the AI replies.
-
-## Before going live — please review
-
-- Cookie flavors, descriptions and prices are **proposed launch values** — edit `PRODUCTS` in `app.js` and `CATALOG` in `api/_prompt.js`.
-- Promos (Combo Match, Cookie Tuesday, Match Club) are suggestions; adjust or remove in `index.html` and `api/_prompt.js`.
-- Hours, phone and Sucursal Norte address come from public Burger Match listings — confirm they're current.
+- Descriptions of **Big Match** and **Smoke Match** are generic (no ingredient lists were in the posts). Edit `MENU` in `app.js` and `api/_prompt.js`.
+- No prices are shown (none were posted). Add them to `MENU` if you want them on the site.
+- Exact addresses are only known for BM Beni; map buttons search Google Maps by branch name.
+- Colors and fonts are chosen to fit a smash burger brand; swap the tokens at the top of `styles.css` for your official brand colors/fonts.
