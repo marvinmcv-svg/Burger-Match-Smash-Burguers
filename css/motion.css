@@ -1,0 +1,129 @@
+/* =====================================================================
+   Burger Match · motion layer
+   GSAP + ScrollTrigger + Lenis drive it from js/motion.js. Everything here
+   degrades to a static page without JS and under prefers-reduced-motion.
+   ===================================================================== */
+
+/* ---------- Lenis ---------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- scroll progress ---------- */
+.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 200; pointer-events: none; }
+.progress span { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--mustard), #ff7a1a, var(--red), var(--mustard)); background-size: 300% 100%; animation: flow 6s linear infinite; }
+
+/* ---------- cursor follower (fine pointers only) ---------- */
+.cursor { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; display: none; }
+.cursor span { display: block; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--mustard); mix-blend-mode: difference;
+  transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), background .35s; }
+.cursor.is-hover span { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: #fff; }
+@media (hover: hover) and (pointer: fine) { .has-motion .cursor { display: block; } }
+
+/* ---------- animated gradients ---------- */
+@keyframes flow { to { background-position: 300% 0; } }
+@keyframes drift { 0% { transform: translate3d(0,0,0) rotate(0deg) scale(1); } 50% { transform: translate3d(4%, -3%, 0) rotate(160deg) scale(1.12); } 100% { transform: translate3d(0,0,0) rotate(360deg) scale(1); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* hero: slow-moving light blobs over each banner */
+.slide__bg::before { content: ""; position: absolute; inset: -20%; pointer-events: none; opacity: .55;
+  background: radial-gradient(30% 35% at 30% 30%, rgba(255,194,26,.35), transparent 70%), radial-gradient(28% 32% at 75% 70%, rgba(255,110,40,.35), transparent 70%);
+  animation: drift 26s linear infinite; filter: blur(10px); }
+.slide--cream .slide__bg::before { opacity: .8; }
+.slide--black .slide__bg { background: radial-gradient(55% 65% at 72% 52%, rgba(255,194,26,.22), transparent 70%), #000; }
+
+/* shimmering cheddar on highlighted words in dark sections */
+.section--wine .display .hl, .section--red .display .hl, .section--deep .display .hl, .limited .display .hl, .slide__title span {
+  background: linear-gradient(100deg, var(--mustard) 0%, #ffe9a3 22%, var(--mustard) 40%, #ff9a1f 70%, var(--mustard) 100%); background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: flow 7s linear infinite; }
+.slide--cream .slide__title span { background-image: linear-gradient(100deg, var(--red) 0%, #ff6a3d 35%, var(--red) 70%, var(--red-deep) 100%); }
+.slide__title span { text-shadow: none; filter: drop-shadow(0 .06em 0 var(--red-deep)); }
+
+/* moving mesh in the coloured sections */
+.section--red, .section--mustard, .section--deep, #pedir { position: relative; isolation: isolate; overflow: hidden; }
+.section--red::before, .section--mustard::before, .section--deep::before, #pedir::before { content: ""; position: absolute; inset: -30%; z-index: -1; pointer-events: none;
+  background: radial-gradient(25% 30% at 20% 30%, rgba(255,194,26,.28), transparent 70%), radial-gradient(30% 30% at 80% 60%, rgba(120,0,0,.35), transparent 70%), radial-gradient(22% 25% at 55% 90%, rgba(255,120,40,.3), transparent 70%);
+  animation: drift 32s linear infinite; }
+.section--mustard::before { background: radial-gradient(25% 30% at 20% 30%, rgba(255,255,255,.4), transparent 70%), radial-gradient(30% 30% at 80% 60%, rgba(227,38,28,.22), transparent 70%); }
+#pedir::before { background: radial-gradient(28% 30% at 15% 20%, rgba(227,38,28,.35), transparent 70%), radial-gradient(25% 30% at 85% 80%, rgba(255,194,26,.18), transparent 70%); }
+
+/* ---------- split headings ---------- */
+.split-line { display: inline-block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.split-word { display: inline-block; will-change: transform; }
+
+/* ---------- 3D tilt + glare ---------- */
+[data-tilt] { transform-style: preserve-3d; will-change: transform; }
+.tilt-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 5; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.35), transparent 55%); mix-blend-mode: soft-light; }
+[data-tilt]:hover > .tilt-glare { opacity: 1; }
+.combo, .feat, .reel, .tile, .bcard, .lcard { transform-style: preserve-3d; }
+.has-motion [data-tilt-on] { transition-property: opacity, box-shadow, background, border-color; }
+.feat__name, .combo__body h3, .lcard__name { transform: translateZ(40px); }
+
+/* ---------- magnetic buttons ---------- */
+.btn { will-change: transform; }
+.btn--accent { background-image: linear-gradient(100deg, var(--mustard), #ffd95a 45%, var(--mustard) 60%, var(--mustard-2)); background-size: 220% 100%; transition: background-position .6s var(--ease), transform .3s var(--ease), box-shadow .3s; }
+.btn--accent:hover { background-position: 100% 0; box-shadow: 0 14px 30px -12px rgba(255,170,0,.8); }
+
+/* ---------- marquee ---------- */
+.marquee { overflow: hidden; background: var(--wine); color: var(--cream); padding: clamp(18px, 3vw, 34px) 0; border-block: 3px solid var(--mustard); transform: rotate(-1.6deg); margin: -16px -2% 0; width: 104%; position: relative; z-index: 3; }
+.marquee__track { display: flex; gap: clamp(18px, 3vw, 40px); align-items: center; width: max-content; font-family: var(--font-display); text-transform: uppercase; font-size: clamp(2rem, 6vw, 5.2rem); line-height: 1; white-space: nowrap; will-change: transform; }
+.marquee__track .o { color: transparent; -webkit-text-stroke: 2px var(--mustard); }
+.marquee__track i { font-style: normal; color: var(--red); font-size: .6em; display: inline-block; animation: spin 8s linear infinite; }
+
+/* ---------- spotlight video card ---------- */
+.spot__art { position: relative; transform: none; perspective: 1000px; display: grid; place-items: center; padding: 30px 0; }
+.spotvid { width: min(340px, 78%); aspect-ratio: 9 / 16; border-radius: 34px; overflow: hidden; position: relative; background: var(--wine-2); box-shadow: 0 0 0 8px var(--cream), 0 50px 90px -30px rgba(0,0,0,.7); transform: rotate(-4deg); z-index: 2; }
+.spotvid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.spotvid .ticket { width: 100%; height: 100%; border-radius: 0; aspect-ratio: auto; box-shadow: none; }
+.spotvid.has-video .ticket { display: none; }
+.spot__ring { position: absolute; width: min(520px, 110%); aspect-ratio: 1; border-radius: 50%; z-index: 1; pointer-events: none;
+  background: conic-gradient(from 0deg, var(--mustard), #ff7a1a, var(--red), var(--mustard)); opacity: .55; filter: blur(46px); animation: spin 14s linear infinite; }
+.spot__chip { position: absolute; z-index: 3; background: var(--mustard); color: var(--wine); font-weight: 700; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; padding: 10px 16px; border-radius: 999px; box-shadow: var(--shadow); transform: translateZ(60px); }
+.spot__chip--a { top: 12%; left: 4%; rotate: -8deg; }
+.spot__chip--b { bottom: 14%; right: 2%; rotate: 6deg; background: var(--cream); }
+
+/* ---------- limited editions: pinned horizontal gallery ---------- */
+.limited { background: var(--wine); color: var(--cream); overflow: hidden; position: relative; }
+.limited::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(40% 50% at 85% 20%, rgba(227,38,28,.35), transparent 70%), radial-gradient(35% 45% at 10% 90%, rgba(255,194,26,.15), transparent 70%); }
+.limited__pin { padding: clamp(80px, 10vw, 130px) 0; position: relative; }
+.limited__head { margin-bottom: clamp(30px, 5vw, 56px); }
+.limited__track { display: flex; gap: clamp(16px, 2.4vw, 32px); padding-inline: clamp(20px, 4vw, 48px); width: max-content; will-change: transform; }
+.lcard { position: relative; width: clamp(240px, 26vw, 360px); aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden; color: var(--cream); text-decoration: none; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; background: var(--wine-2); box-shadow: 0 30px 60px -25px rgba(0,0,0,.8); flex: none; }
+.lcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform .8s var(--ease); }
+.lcard:hover img { transform: scale(1.04); }
+.lcard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(10,3,2,.85)); }
+.lcard > span, .lcard > b { position: relative; z-index: 2; }
+.lcard__tag { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mustard); }
+.lcard__name { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: .95; text-transform: uppercase; margin-top: 6px; }
+.lcard--cta { background: linear-gradient(135deg, var(--red), var(--red-deep)); justify-content: center; }
+.lcard--cta::after { display: none; }
+@media (max-width: 860px) { .limited__track { overflow-x: auto; width: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; } .lcard { scroll-snap-align: start; } }
+
+/* ---------- media reveals ---------- */
+.tile--img { padding: 0; }
+.tile--img > span { position: absolute; left: 14px; bottom: 12px; z-index: 2; text-shadow: 0 2px 10px rgba(0,0,0,.6); font-size: clamp(.95rem, 1.6vw, 1.25rem); color: #fff; }
+.tile--img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0,0,0,.65)); z-index: 1; }
+.tile--img img { transition: transform .8s var(--ease); }
+.tile--img:hover img { transform: scale(1.08); }
+.tile--img svg { z-index: 2; color: #fff; }
+.feed .tile { aspect-ratio: 4 / 5; }
+
+.reel video, .story__media video { transition: transform .8s var(--ease); }
+.reel:hover video { transform: scale(1.06); }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .slide__bg::before, .section--red::before, .section--mustard::before, .section--deep::before, #pedir::before, .spot__ring, .marquee__track i, .progress span { animation: none !important; }
+  .section--wine .display .hl, .section--red .display .hl, .section--deep .display .hl, .limited .display .hl, .slide__title span { animation: none; }
+  .cursor { display: none !important; }
+}
+
+/* ---------- hero photos: framed cards on coloured banners (black banner keeps the soft mask) ---------- */
+.slide:not(.slide--black) .slide__media > img { -webkit-mask-image: none; mask-image: none; border-radius: 34px; max-width: 560px;
+  box-shadow: 0 0 0 8px rgba(255,244,223,.95), 0 40px 80px -30px rgba(0,0,0,.6); rotate: 2.5deg; }
+.slide--cream .slide__media > img { box-shadow: 0 0 0 8px #fff, 0 40px 80px -30px rgba(80,30,0,.45); }
+.spot__art { width: 100%; }
+@media (max-width: 860px) { .spotvid { width: min(280px, 72%); } .spot__ring { width: 90%; } }

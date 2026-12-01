@@ -103,7 +103,7 @@
     weekly: [], // no day-of-week promos found in their posts
 
     combos: [
-      { id: "bigbag", name: "Big Bag", price: 164, // [PY] regular price; [BAG] "Good Deal Department"
+      { id: "bigbag", name: "Big Bag", price: 129, img: "assets/img/combo-bigbag.webp", // [BAG] slide 2 "x129 Bs." (PedidosYa lists 164 on delivery)
         note: "Las clásicas, todas juntas: una Cheese Burger, una Bacon Cheese Burger y una Americana, todas simples.",
         parts: ["cheese-s", "bacon-s", "americana-s"], star: true, tag: "Good Deal" },
       { id: "hambre", name: "Combo Hambre", price: 111, // [PY]
@@ -166,7 +166,7 @@
       url: "https://www.instagram.com/p/DcmctuNh8OA/",
     },
 
-    // Instagram posts to link to (media not downloaded yet: see README "Fotos y videos").
+    // Instagram reels and posts, downloaded into assets/ (see README "Fotos y videos").
     reels: [
       { src: "assets/video/bigmatch", caption: "Big Match · te dejo un plan para tu finde", url: "https://www.instagram.com/p/DgOONFDPevg/" },
       { src: "assets/video/bigbag", caption: "What's in my Big Bag?", url: "https://www.instagram.com/p/Df3InxzvRgw/" },
@@ -176,14 +176,14 @@
       { src: "assets/video/behind", caption: "Detrás de escena", url: "https://www.instagram.com/p/DcZfBCCvOfE/" },
     ],
     feed: [
-      { url: "https://www.instagram.com/p/DfsFRgipV7m/", alt: "Big Bag" },
-      { url: "https://www.instagram.com/p/DgOONFDPevg/", alt: "Big Match" },
-      { url: "https://www.instagram.com/p/DfhjNQABxf2/", alt: "Montevideo Burger Show" },
-      { url: "https://www.instagram.com/p/DenCuUoI65u/", alt: "Burger Week" },
-      { url: "https://www.instagram.com/p/DdaGXriI0A_/", alt: "Cheese Burger" },
-      { url: "https://www.instagram.com/p/DdRvx8to2Gg/", alt: "Melosa" },
-      { url: "https://www.instagram.com/p/DcmctuNh8OA/", alt: "TBMC" },
-      { url: "https://www.instagram.com/p/DcZfBCCvOfE/", alt: "Detrás de escena" },
+      { img: "assets/img/feed-bigbag.webp", url: "https://www.instagram.com/p/DfsFRgipV7m/", alt: "Big Bag" },
+      { img: "assets/img/feed-bigmatch.webp", url: "https://www.instagram.com/p/DgOONFDPevg/", alt: "Big Match" },
+      { img: "assets/img/feed-burgershow.webp", url: "https://www.instagram.com/p/DfhjNQABxf2/", alt: "Montevideo Burger Show" },
+      { img: "assets/img/feed-burgerweek.webp", url: "https://www.instagram.com/p/DenCuUoI65u/", alt: "Burger Week · Salty Pie" },
+      { img: "assets/img/feed-cheese.webp", url: "https://www.instagram.com/p/DdaGXriI0A_/", alt: "Día de la Cheese Burger" },
+      { img: "assets/img/feed-melosa.webp", url: "https://www.instagram.com/p/DdRvx8to2Gg/", alt: "La Melosa" },
+      { img: "assets/img/feed-tbmc.webp", url: "https://www.instagram.com/p/DcmctuNh8OA/", alt: "The Burger Matchers Club" },
+      { img: "assets/img/feed-behind.webp", url: "https://www.instagram.com/p/DcZfBCCvOfE/", alt: "Detrás de escena" },
     ],
   };
 

@@ -293,12 +293,12 @@
 
   /* ---------------- reels ---------------- */
   $("#reelrail").innerHTML = BM.reels.map((r, i) => `<a class="reel" href="${esc(r.url)}" target="_blank" rel="noopener" data-video="${esc(r.src)}"><span class="reel__mono" aria-hidden="true">BM<br>${String(i + 1).padStart(2, "0")}</span><span class="reel__ig">${icon("ig")}</span><span class="reel__cap">${esc(r.caption)}</span></a>`).join("");
-  $$("#reelrail [data-video], .story__media[data-video]").forEach((el) => tryVideo(el));
+  $$("#reelrail [data-video], .story__media[data-video], .spotvid[data-video]").forEach((el) => tryVideo(el));
 
   /* ---------------- club, story, feed, footer ---------------- */
   $("#clubsteps").innerHTML = BM.club.steps.map((s) => `<li>${esc(s)}</li>`).join("");
   $("#story").innerHTML = `<p class="eyebrow">${esc(BM.story.eyebrow)}</p><h2 class="display" id="s-title">${esc(BM.story.title)}</h2>${BM.story.paragraphs.map((p) => `<p class="lede" style="margin-top:18px">${esc(p)}</p>`).join("")}<ul class="timeline">${BM.story.timeline.map((t) => `<li><b>${esc(t.year)}</b><span>${esc(t.text)}</span></li>`).join("")}</ul>`;
-  $("#feed").innerHTML = BM.feed.map((f) => `<a class="tile reveal" href="${esc(f.url)}" target="_blank" rel="noopener" aria-label="${esc(f.alt)} en Instagram">${icon("ig")}<span>${esc(f.alt)}</span></a>`).join("");
+  $("#feed").innerHTML = BM.feed.map((f) => `<a class="tile reveal${f.img ? " tile--img" : ""}" href="${esc(f.url)}" target="_blank" rel="noopener" aria-label="${esc(f.alt)} en Instagram">${f.img ? `<img src="/${esc(f.img)}" alt="" loading="lazy" decoding="async" width="900" height="1125">` : ""}${icon("ig")}<span>${esc(f.alt)}</span></a>`).join("");
   const FG = [
     ["Productos", [["#menu", "Menú"], ["#combos", "Combos"], ["#mediodia", "Menú MedioDía"], ["#club", "Melosa (TBMC)"]]],
     ["Promos", [["#promos", "Promos"], ["#mediodia", "MedioDía 11–17"], [BM.config.instagram, "Instagram ↗"]]],

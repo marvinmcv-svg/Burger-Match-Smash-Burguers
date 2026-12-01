@@ -6,14 +6,14 @@
   <title>Burger Match · Smash burgers · Santa Cruz de la Sierra</title>
   <meta name="description" content="Smash burgers en Santa Cruz de la Sierra. Big Match, Munchies, La Bomba, Big Bag y Menú MedioDía. 4 sucursales: Equipetrol, Beni, Radial 19 y La Chonta. Pedí por WhatsApp." />
   <meta name="theme-color" content="#e3261c" />
-  <link rel="canonical" href="https://burger-match-cookies.vercel.app/" />
+  <link rel="canonical" href="https://burgermatchbolivia.vercel.app/" />
   <meta property="og:type" content="restaurant" />
   <meta property="og:site_name" content="Burger Match" />
   <meta property="og:locale" content="es_BO" />
   <meta property="og:title" content="Burger Match · Smash burgers en Santa Cruz" />
   <meta property="og:description" content="Big Match, Munchies, La Bomba y la Big Bag. Pedí por WhatsApp en 4 pasos." />
-  <meta property="og:url" content="https://burger-match-cookies.vercel.app/" />
-  <meta property="og:image" content="https://burger-match-cookies.vercel.app/assets/brand/burgermatch-share.png" />
+  <meta property="og:url" content="https://burgermatchbolivia.vercel.app/" />
+  <meta property="og:image" content="https://burgermatchbolivia.vercel.app/assets/brand/burgermatch-share.png" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
@@ -21,11 +21,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=3" />
+  <link rel="stylesheet" href="/css/styles.css?v=4" />
+  <link rel="stylesheet" href="/css/motion.css?v=1" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Restaurant","name":"Burger Match","servesCuisine":["Hamburguesas","Smash burgers"],
    "address":{"@type":"PostalAddress","addressLocality":"Santa Cruz de la Sierra","addressCountry":"BO"},
-   "telephone":"+59177616377","priceRange":"Bs 13 – Bs 164","url":"https://burger-match-cookies.vercel.app/",
+   "telephone":"+59177616377","priceRange":"Bs 13 – Bs 129","url":"https://burgermatchbolivia.vercel.app/",
    "sameAs":["https://www.instagram.com/burgermatch_bo/","https://www.tiktok.com/@burgermatch.bo"]}
   </script>
 </head>
@@ -101,20 +102,22 @@
   <div class="checker"></div>
 </div>
 
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="cursor" aria-hidden="true"><span></span></div>
 <main id="main">
 <!-- ============ HERO: promo carousel ============ -->
 <section class="hero" id="top" aria-roledescription="carousel" aria-label="Promos de Burger Match">
   <h1 class="sr-only">Burger Match · smash burgers en Santa Cruz de la Sierra, Bolivia</h1>
   <div class="slides" id="slides">
 
-    <!-- 1. Big Bag (star combo) · price [PY] -->
+    <!-- 1. Big Bag (star combo) · price [BAG] -->
     <article class="slide slide--red is-active" data-tone="dark" role="group" aria-roledescription="slide" aria-label="1 de 5: Big Bag">
       <div class="slide__bg"></div>
       <div class="wrap slide__inner">
         <div class="slide__copy">
           <span class="kicker">Good Deal Department</span>
           <h2 class="slide__title">Big Bag <span>las clásicas</span></h2>
-          <div class="price"><span class="price__cur">Bs</span><span class="price__num">164</span><span class="price__desc">Cheese Burger, Bacon Cheese Burger y Americana, todas simples, en una sola bolsa.</span></div>
+          <div class="price"><span class="price__cur">Bs</span><span class="price__num">129</span><span class="price__desc">Cheese Burger, Bacon Cheese Burger y Americana, todas simples, en una sola bolsa.</span></div>
           <div class="ctas"><button class="btn btn--accent btn--lg" data-add="bigbag">Agregar al pedido</button><a class="btn btn--ghost btn--lg" href="#combos">Ver combos</a></div>
         </div>
         <div class="slide__media">
@@ -187,22 +190,22 @@
       </div>
     </article>
 
-    <!-- 5. La Bomba (premium) [PY] -->
-    <article class="slide slide--slate" data-tone="dark" role="group" aria-roledescription="slide" aria-label="5 de 5: La Bomba" inert>
+    <!-- 5. Cheese Burger doble · photo + "Larga vida a la Cheese Burger" https://www.instagram.com/p/DdaGXriI0A_/ · price [PY] -->
+    <article class="slide slide--slate slide--black" data-tone="dark" role="group" aria-roledescription="slide" aria-label="5 de 5: Cheese Burger" inert>
       <div class="slide__bg"></div>
       <div class="wrap slide__inner">
         <div class="slide__copy">
-          <span class="kicker">La que lo tiene todo</span>
-          <h2 class="slide__title">La <span>Bomba</span></h2>
-          <div class="price"><span class="price__cur">Bs</span><span class="price__num">74</span><span class="price__desc">Doble: cheddar, bacon, cebolla crispy, lechuga, tomate, salsa Match y salsa Smoke. Simple a Bs 64.</span></div>
-          <div class="ctas"><button class="btn btn--accent btn--lg" data-add="bomba-d">Agregar al pedido</button><a class="btn btn--ghost btn--lg" href="#menu">Ver dobles</a></div>
+          <span class="kicker">Larga vida a la Cheese Burger</span>
+          <h2 class="slide__title">Cheese <span>Burger</span></h2>
+          <div class="price"><span class="price__cur">Bs</span><span class="price__num">60</span><span class="price__desc">Doble medallón de 120 g, cheddar y salsa Match. Simple a <b>Bs 50</b>.</span></div>
+          <div class="ctas"><button class="btn btn--accent btn--lg" data-add="cheese-d">Agregar al pedido</button><a class="btn btn--ghost btn--lg" href="#menu">Ver menú</a></div>
         </div>
         <div class="slide__media">
-          <div class="ticket ticket--wine" data-media="assets/hero/slide-bomba.webp" data-alt="La Bomba">
-            <div class="ticket__in"><div class="ticket__big">Boom.</div>
-              <ul class="ticket__list"><li>Bacon + cebolla crispy</li><li>Lechuga + tomate</li><li>Match + Smoke</li></ul></div>
+          <div class="ticket ticket--wine" data-media="assets/hero/slide-cheese.webp" data-alt="Cheese Burger doble de Burger Match">
+            <div class="ticket__in"><div class="ticket__big">Cheese.</div>
+              <ul class="ticket__list"><li>2 × 120 g smash</li><li>Cheddar</li><li>Salsa Match</li></ul></div>
           </div>
-          <div class="blob" style="left:auto;right:2%;bottom:4%">2 salsas<small>Match + Smoke</small></div>
+          <div class="blob" style="left:auto;right:2%;bottom:4%">La clásica<small>que nunca falla</small></div>
         </div>
       </div>
     </article>
@@ -249,6 +252,12 @@
   <a class="seeall" href="https://www.instagram.com/burgermatch_bo/" target="_blank" rel="noopener">Ver todas las promos en Instagram ↗</a>
 </section>
 
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track" data-marquee>
+    <span>Smash</span><i>✺</i><span class="o">Cheddar</span><i>✺</i><span>Big Match</span><i>✺</i><span class="o">Big Bag</span><i>✺</i><span>Lunes a lunes</span><i>✺</i><span class="o">Making burgers great again</span><i>✺</i>
+  </div>
+</div>
+
 <!-- ============ Menú MedioDía ============ -->
 <section class="section section--cream" id="mediodia" aria-labelledby="md-title">
   <div class="wrap midday">
@@ -264,8 +273,13 @@
 <!-- ============ Spotlight ============ -->
 <section class="section section--deep" id="destacada" aria-labelledby="spot-title">
   <div class="wrap spot">
-    <div class="spot__art reveal">
-      <div class="ticket ticket--mustard" style="margin-inline:auto"><div class="ticket__in"><div class="ticket__big">Big<br>Match</div><div class="ticket__small">la que le da nombre a la casa</div></div></div>
+    <div class="spot__art reveal" data-tilt>
+      <div class="spotvid" data-video="assets/video/bigmatch">
+        <div class="ticket ticket--mustard"><div class="ticket__in"><div class="ticket__big">Big<br>Match</div></div></div>
+      </div>
+      <span class="spot__ring" aria-hidden="true"></span>
+      <span class="spot__chip spot__chip--a" aria-hidden="true">2 × 120 g</span>
+      <span class="spot__chip spot__chip--b" aria-hidden="true">salsa Big Match</span>
     </div>
     <div class="reveal">
       <p class="eyebrow">La insignia</p>
@@ -306,6 +320,24 @@
     <div class="combos" id="combolist"></div>
     <div class="featured" id="featured"></div>
     <p class="fine">Precios en bolivianos. Promos válidas en sucursal y por WhatsApp, no en PedidosYa.</p>
+  </div>
+</section>
+
+<!-- ============ Ediciones limitadas (past specials from their posts; not orderable) ============ -->
+<section class="limited" id="ediciones" aria-labelledby="ed-title">
+  <div class="limited__pin">
+    <div class="wrap limited__head">
+      <p class="eyebrow">Ediciones limitadas</p>
+      <h2 class="display" id="ed-title">Lo que ya pasó <span class="hl">por la plancha</span></h2>
+      <p class="subline">Burgers de temporada, collabs y secretos del club. Seguinos en Instagram para no perderte la próxima.</p>
+    </div>
+    <div class="limited__track" data-htrack>
+      <a class="lcard" data-tilt href="https://www.instagram.com/p/DenCuUoI65u/" target="_blank" rel="noopener"><img src="/assets/img/saltypie.webp" alt="Salty Pie de Burger Match" loading="lazy" width="900" height="1125"><span class="lcard__tag">Burger Week · Montevideo Burger Show</span><b class="lcard__name">Salty Pie</b></a>
+      <a class="lcard" data-tilt href="https://www.instagram.com/p/DenCuUoI65u/" target="_blank" rel="noopener"><img src="/assets/img/champi.webp" alt="La Champi de Burger Match" loading="lazy" width="900" height="1125"><span class="lcard__tag">Burger Week 2026</span><b class="lcard__name">La Champi</b></a>
+      <a class="lcard" data-tilt href="https://www.instagram.com/p/DfFhZLEIS_K/" target="_blank" rel="noopener"><img src="/assets/img/hamburgosa.webp" alt="HamburgOSA, collab con OSO" loading="lazy" width="900" height="1125"><span class="lcard__tag">Collab con @oso.bolivia</span><b class="lcard__name">HamburgOSA</b></a>
+      <a class="lcard" data-tilt href="https://www.instagram.com/p/DdRvx8to2Gg/" target="_blank" rel="noopener"><img src="/assets/img/melosa.webp" alt="La Melosa de Burger Match" loading="lazy" width="900" height="1125"><span class="lcard__tag">Solo The Burger Matchers Club</span><b class="lcard__name">La Melosa</b></a>
+      <a class="lcard lcard--cta" href="https://www.instagram.com/burgermatch_bo/" target="_blank" rel="noopener"><span class="lcard__tag">¿Cuál sigue?</span><b class="lcard__name">Seguinos en @burgermatch_bo ↗</b></a>
+    </div>
   </div>
 </section>
 
@@ -532,8 +564,12 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/js/data.js?v=3"></script>
-<script src="/js/config.js?v=3"></script>
-<script src="/js/app.js?v=3"></script>
+<script src="/js/data.js?v=4"></script>
+<script src="/js/config.js?v=4"></script>
+<script src="/js/app.js?v=4"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="/js/motion.js?v=1" defer></script>
 </body>
 </html>

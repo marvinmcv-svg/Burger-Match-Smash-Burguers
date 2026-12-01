@@ -114,7 +114,9 @@ module.exports = async function handler(req, res) {
       for (let round = 0; round < MAX_ROUNDS; round++) {
         if (round) roundBreak();
         convo[0].content = STATIC + "\n\n" + liveContext(st, { channel, placedNow });
-        const stream = await client.chat.completions.create({ model, messages: convo, tools, tool_choice: "auto", stream: true, max_tokens: channel === "voice" ? 400 : 900, temperature: 0.3 });
+        const stream = await client.chat.completions.create({ model, messages: convo, tools, tool_choice: "auto", stream: true, max_tokens: channel === "voice" ? 400 : 1200, temperature: 0.3,
+          // Fast replies: no visible chain-of-thought (MATI_NVIDIA_THINKING=1 turns it back on).
+          chat_template_kwargs: { enable_thinking: process.env.MATI_NVIDIA_THINKING === "1" } });
         const calls = [];
         let text = "";
         for await (const chunk of stream) {

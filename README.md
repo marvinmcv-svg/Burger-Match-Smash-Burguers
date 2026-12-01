@@ -28,6 +28,7 @@ Voice mode uses the browser's Web Speech API (push-to-talk, hands-free, barge-in
 | Variable | Purpose |
 |---|---|
 | `ANTHROPIC_API_KEY` | Claude key. Without any key the chat shows "Mati se está preparando" |
+| `MATI_NVIDIA_THINKING` | optional, `1` turns on Nemotron reasoning (slower); off by default |
 | `MATI_MODEL` / `MATI_VOICE_MODEL` | optional (defaults `claude-sonnet-5-5` / `claude-haiku-5-5`) |
 | `NVIDIA_API_KEY`, `MATI_NVIDIA_MODEL` | optional NVIDIA NIM provider (model must support tool calling) |
 | `MATI_PROVIDER` | optional, forces `anthropic` or `nvidia` |
@@ -58,15 +59,22 @@ All branches currently route to the public line **776-16377** (`59177616377`). W
 
 ## Photos & videos
 
-No Instagram media is in the repo yet: until it is, the site uses typographic cards (no stock or AI images).
-Drop the restaurant's own files in place and **list each one in `assets/media.json`** (the page only requests listed files):
+All media is Burger Match's own, downloaded from @burgermatch_bo posts and reels (source post in `js/data.js` / `index.html` comments) and listed in `assets/media.json` (the page only requests listed files):
 
-| File | Where it shows |
-|---|---|
-| `assets/hero/slide-bigbag.webp`, `slide-mediodia.webp`, `slide-hambre.webp`, `slide-bomba.webp` | hero banners (≈1000×750) |
-| `assets/hero/bigmatch-hd.mp4` (+ `.webp` poster) | Big Match banner reel (576×1024, no audio) |
-| `assets/img/combo-bigbag.webp`, `combo-hambre.webp` | combo cards (4:3, 720×540) |
-| `assets/video/{bigmatch,bigbag,classics,burgershow,tbmc,behind}.mp4` (+ `.webp`) | BM TV reels and story (540×960, ≤12 s) |
+| File | Source post | Where it shows |
+|---|---|---|
+| `assets/hero/slide-bigbag.webp`, `assets/img/combo-bigbag.webp` | DfsFRgipV7m | hero banner 1, Big Bag combo card |
+| `assets/hero/slide-cheese.webp` | DdaGXriI0A_ | hero banner 5 (Cheese Burger) |
+| `assets/hero/bigmatch-hd.mp4` | DgOONFDPevg | hero banner 3 reel |
+| `assets/video/{bigmatch,bigbag,classics,burgershow,tbmc,behind}.mp4` | see `reels` in data.js | BM TV, spotlight, story |
+| `assets/img/feed-*.webp` | see `feed` in data.js | Instagram grid |
+| `assets/img/{saltypie,champi,hamburgosa,melosa}.webp` | DenCuUoI65u, DfFhZLEIS_K, DdRvx8to2Gg | Ediciones limitadas (past specials, not orderable) |
+
+Still without a photo: Menú MedioDía and Combo Hambre (typographic cards).
+
+## Motion
+
+`js/motion.js` + `css/motion.css`: Lenis smooth scroll, GSAP ScrollTrigger (split-text headings, staggered 3D card reveals, parallax, pinned horizontal "Ediciones limitadas" gallery, scroll-velocity marquee, 3D spotlight reel), pointer 3D tilt with glare, magnetic buttons, cursor follower, animated gradients. Libraries load from cdnjs/unpkg; everything is skipped under `prefers-reduced-motion` or if a CDN fails.
 
 ## Run locally
 

@@ -9,7 +9,7 @@
   return {
     supabaseUrl: "",          // e.g. "https://<ref>.supabase.co"
     supabaseKey: "",          // publishable (anon) key
-    siteUrl: "https://burger-match-cookies.vercel.app",
+    siteUrl: "https://burgermatchbolivia.vercel.app",
     trackPath: "/seguimiento/",
   };
 });

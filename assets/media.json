@@ -1,1 +1,34 @@
-{ "_comment": "List every file you add under assets/ (path without leading slash). The site only loads media listed here.", "files": [] }
+{
+ "_comment": "Every media file under assets/ (path without leading slash). The site only loads media listed here.",
+ "files": [
+  "assets/hero/bigmatch-hd.mp4",
+  "assets/hero/bigmatch-hd.webp",
+  "assets/hero/slide-bigbag.webp",
+  "assets/hero/slide-cheese.webp",
+  "assets/img/champi.webp",
+  "assets/img/combo-bigbag.webp",
+  "assets/img/feed-behind.webp",
+  "assets/img/feed-bigbag.webp",
+  "assets/img/feed-bigmatch.webp",
+  "assets/img/feed-burgershow.webp",
+  "assets/img/feed-burgerweek.webp",
+  "assets/img/feed-cheese.webp",
+  "assets/img/feed-melosa.webp",
+  "assets/img/feed-tbmc.webp",
+  "assets/img/hamburgosa.webp",
+  "assets/img/melosa.webp",
+  "assets/img/saltypie.webp",
+  "assets/video/behind.mp4",
+  "assets/video/behind.webp",
+  "assets/video/bigbag.mp4",
+  "assets/video/bigbag.webp",
+  "assets/video/bigmatch.mp4",
+  "assets/video/bigmatch.webp",
+  "assets/video/burgershow.mp4",
+  "assets/video/burgershow.webp",
+  "assets/video/classics.mp4",
+  "assets/video/classics.webp",
+  "assets/video/tbmc.mp4",
+  "assets/video/tbmc.webp"
+ ]
+}
